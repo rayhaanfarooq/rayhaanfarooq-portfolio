@@ -44,6 +44,66 @@
   text-anchor: middle;
 }
 
+.sphere {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+/* Centred on the first stop. The arms turn, and each icon turns back to stay upright. */
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 2.5%;
+  width: 11%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.arm {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--turn));
+  animation: orbit 22s linear infinite;
+}
+
+.moon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: grid;
+  width: 31%;
+  aspect-ratio: 1;
+  margin: -15.5% 0 0 -15.5%;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  place-items: center;
+  transform: rotate(calc(var(--turn) * -1));
+  animation: upright 22s linear infinite;
+}
+
+.moon svg {
+  display: block;
+  width: 60%;
+}
+
+.orbit:hover .arm,
+.orbit:hover .moon {
+  animation-play-state: paused;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(calc(var(--turn) + 360deg));
+  }
+}
+
+@keyframes upright {
+  to {
+    transform: rotate(calc(var(--turn) * -1 - 360deg));
+  }
+}
+
 .flier {
   position: absolute;
   width: 11%;
@@ -86,6 +146,7 @@
 }
 
 .number,
+.tools,
 .trio {
   display: none;
 }
@@ -142,6 +203,27 @@
     background: var(--orange);
   }
 
+  .tools {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .tools > div {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: #fff;
+    place-items: center;
+  }
+
+  .tools svg {
+    display: block;
+    width: 26px;
+  }
+
   .trio {
     display: flex;
     gap: 14px;
@@ -150,5 +232,12 @@
 
   .trio > div {
     width: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arm,
+  .moon {
+    animation: none;
   }
 }

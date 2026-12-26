@@ -123,12 +123,16 @@ export const education: Stop = {
 /** How you work with AI. The four steps line up with the drawing in FlightPlan.tsx. */
 export const agentic: {
   intro: string;
+  /** Their logos are in ToolIcons.tsx. */
+  tools: string;
   steps: { name: string; me: boolean; model?: string; text: string }[];
   habits: { name: string; text: string }[];
   post: { slug: string; label: string };
 } = {
   intro:
     "I treat AI like an intern: quick, keen and only as good as its brief. My agentic SDLC has several agents working at once, with me in the loop from the first plan to the final merge.",
+  tools:
+    "I’m very familiar with **Cursor, Claude Code, Copilot and Antigravity**, and I experiment with them all the time to see what each one does best.",
   steps: [
     {
       name: "Plan",

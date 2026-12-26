@@ -278,6 +278,10 @@
   line-height: 1.5;
 }
 
+.agenticIntro p + p {
+  margin-top: 14px;
+}
+
 .habits {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;

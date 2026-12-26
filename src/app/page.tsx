@@ -67,13 +67,13 @@ function Stars() {
 }
 
 /** Turns **this** into bold, so the numbers stand out when skimming. */
-function Point({ text }: { text: string }) {
+function Bold({ text }: { text: string }) {
   return (
-    <li>
+    <>
       {text
         .split("**")
         .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
-    </li>
+    </>
   );
 }
 
@@ -96,7 +96,9 @@ function StopRow({ stop }: { stop: Stop }) {
         <div className={styles.did}>
           <ul>
             {stop.points.map((point) => (
-              <Point key={point} text={point} />
+              <li key={point}>
+                <Bold text={point} />
+              </li>
             ))}
           </ul>
           {stop.post && (
@@ -225,7 +227,12 @@ export default async function Home() {
         <section className={styles.agentic} id="agentic-coding">
           <div className="wrap">
             <h2>Agentic coding</h2>
-            <p className={styles.agenticIntro}>{agentic.intro}</p>
+            <div className={styles.agenticIntro}>
+              <p>{agentic.intro}</p>
+              <p>
+                <Bold text={agentic.tools} />
+              </p>
+            </div>
             <FlightPlan steps={agentic.steps} />
             <div className={styles.habits}>
               {agentic.habits.map(({ name, text }) => (

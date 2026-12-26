@@ -1,5 +1,6 @@
 import { Bee, Stork } from "@/components/Animals";
 import { FlyingGoose } from "@/components/Goose";
+import { toolIcons } from "@/components/ToolIcons";
 import type { agentic } from "@/content/site";
 import type { CSSProperties } from "react";
 import styles from "./FlightPlan.module.css";
@@ -15,7 +16,7 @@ const lanes = [
 ];
 
 /**
- * The four steps as one flight: it loops while the plan goes back and forth,
+ * The four steps as one flight: the coding tools orbit the start, it loops while the plan goes back and forth,
  * splits into three lanes for the agents, and joins up again for review.
  */
 export function FlightPlan({ steps }: { steps: typeof agentic.steps }) {
@@ -23,9 +24,15 @@ export function FlightPlan({ steps }: { steps: typeof agentic.steps }) {
     <div>
       <div className={styles.route} aria-hidden="true">
         <svg viewBox="0 0 1200 300">
+          <radialGradient id="sphere" cx="0.35" cy="0.3" r="0.8">
+            <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
+            <stop offset="0.55" stopColor="#fff" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#3fa86b" stopOpacity="0.45" />
+          </radialGradient>
+          <circle className={styles.sphere} cx="30" cy="150" r="66" fill="url(#sphere)" />
           <path
             className={styles.line}
-            d="M30 150H90C230 150 262 104 256 68C250 22 122 22 116 68C110 104 142 150 282 150H930M630 150C700 150 690 50 760 50H800C870 50 860 150 930 150M630 150C700 150 690 250 760 250H800C870 250 860 150 930 150M930 150H1118"
+            d="M30 150H120C250 150 284 104 278 68C272 22 154 22 148 68C142 104 176 150 300 150H930M630 150C700 150 690 50 760 50H800C870 50 860 150 930 150M630 150C700 150 690 250 760 250H800C870 250 860 150 930 150M930 150H1118"
           />
           <path className={styles.pole} d="M1130 176V84" />
           <path className={styles.flag} d="M1130 84h58l-14 20 14 20h-58z" />
@@ -38,6 +45,19 @@ export function FlightPlan({ steps }: { steps: typeof agentic.steps }) {
             </g>
           ))}
         </svg>
+        <div className={styles.orbit}>
+          {toolIcons.map((Icon, i) => (
+            <div
+              key={i}
+              className={styles.arm}
+              style={{ "--turn": `${45 + i * 90}deg` } as CSSProperties}
+            >
+              <div className={styles.moon}>
+                <Icon />
+              </div>
+            </div>
+          ))}
+        </div>
         {lanes.map(({ Flier, x, y }, i) => (
           <div
             key={y}
@@ -63,6 +83,15 @@ export function FlightPlan({ steps }: { steps: typeof agentic.steps }) {
               {step.model && <span>{step.model}</span>}
             </p>
             <p>{step.text}</p>
+            {i === 0 && (
+              <div className={styles.tools} aria-hidden="true">
+                {toolIcons.map((Icon, n) => (
+                  <div key={n}>
+                    <Icon />
+                  </div>
+                ))}
+              </div>
+            )}
             {!step.me && (
               <div className={styles.trio} aria-hidden="true">
                 {lanes.map(({ Flier }, i) => (
