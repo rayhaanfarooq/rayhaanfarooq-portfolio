@@ -374,6 +374,38 @@ export const countries: {
   { name: "Netherlands", hello: "Hoi", shape: "box", ink: "#b4531a", tilt: -4 },
 ];
 
+/** Your time running sponsorship. The numbers go on the goose's slide. */
+export const sponsorship = {
+  role: "2× Sponsorship Coordinator",
+  dates: "Nov 2023 to Nov 2025",
+  events: {
+    cuHacking: "https://cuhacking.ca",
+    hackTheHill: "https://hackthehill.com",
+  },
+  numbers: [
+    { value: "$110K+", label: "raised" },
+    { value: "20+", label: "sponsors" },
+    { value: "1,400+", label: "attendees" },
+    { value: "50+", label: "people on the team" },
+  ],
+  work: [
+    {
+      name: "Preparation",
+      text: "Before a meeting, I worked out what the company would want from a hackathon and what I was going to ask for.",
+    },
+    {
+      name: "Slide decks",
+      text: "I put together the decks we pitched with: who we are, who shows up and what a sponsor gets out of it.",
+    },
+    {
+      name: "Networking",
+      text: "I introduced myself to people I’d never met, followed up and kept those relationships going.",
+    },
+  ],
+  lesson:
+    "It taught me to be an excellent communicator: listen first, keep it simple and ask clearly for what you need. That works as well in a design review as it does in a pitch.",
+};
+
 export type Outing = {
   name: string;
   date: string;

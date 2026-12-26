@@ -12,6 +12,7 @@ import { FlightPlan } from "@/components/FlightPlan";
 import { FlyingGoose, SleepingGoose } from "@/components/Goose";
 import { Passport } from "@/components/Passport";
 import { PauseOffscreen } from "@/components/PauseOffscreen";
+import { Pitch } from "@/components/Pitch";
 import { Planet } from "@/components/Planet";
 import { PostcardArt } from "@/components/PostcardArt";
 import { Stickers } from "@/components/Stickers";
@@ -23,6 +24,7 @@ import {
   outings,
   projects,
   skills,
+  sponsorship,
   stops,
   type Project,
   type Stop,
@@ -319,52 +321,75 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className={styles.flockSection}>
+        <section className={styles.flockSection} id="hackathons">
           <div className="wrap">
             <div className={styles.flockTop}>
               <div>
-                <h2>Community</h2>
+                <h2>Running hackathons</h2>
+                <p className={styles.flockRole}>
+                  {sponsorship.role}
+                  <span>{sponsorship.dates}</span>
+                </p>
                 <p className={styles.flockText}>
-                  Nobody flies alone. For two years I ran sponsorship for
-                  cuHacking and Hack the Hill, two of Ottawa’s largest
-                  hackathons. We raised <strong>over $110,000</strong> and
-                  hosted <strong>1,400+ people</strong>.
+                  Nobody flies alone, and no hackathon runs without sponsors.
+                  For two years I found them for{" "}
+                  <a href={sponsorship.events.cuHacking}>cuHacking</a> and{" "}
+                  <a href={sponsorship.events.hackTheHill}>Hack the Hill</a>,
+                  two of Ottawa’s largest hackathons. I also led the team and
+                  helped run the events from start to finish.
                 </p>
               </div>
-              <div className={styles.flock} aria-hidden="true">
-                {flock.map(({ Flier, x, y }, i) => (
-                  <div
-                    key={i}
-                    style={
-                      {
-                        left: `${x}%`,
-                        top: `${y}%`,
-                        "--beat": `${-0.23 * i}s`,
-                      } as CSSProperties
-                    }
-                  >
-                    <Flier />
-                  </div>
-                ))}
-              </div>
+              <Pitch numbers={sponsorship.numbers} />
             </div>
 
-            <h3 className={styles.outingsTitle}>Hackathons and competitions</h3>
-            <ul className={styles.outings}>
-              {outings.map((outing) => (
-                <li key={outing.name}>
-                  <span className={styles.outingName}>
-                    {outing.href ? (
-                      <a href={outing.href}>{outing.name}</a>
-                    ) : (
-                      outing.name
-                    )}
-                  </span>
-                  <span>{outing.text}</span>
-                  <span className={styles.outingDate}>{outing.date}</span>
+            <ul className={styles.pitchWork}>
+              {sponsorship.work.map(({ name, text }) => (
+                <li key={name}>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
                 </li>
               ))}
             </ul>
+            <p className={styles.lesson}>{sponsorship.lesson}</p>
+
+            <div className={styles.entered}>
+              <div>
+                <h3 className={styles.outingsTitle}>
+                  Hackathons and competitions I’ve entered
+                </h3>
+                <div className={styles.flock} aria-hidden="true">
+                  {flock.map(({ Flier, x, y }, i) => (
+                    <div
+                      key={i}
+                      style={
+                        {
+                          left: `${x}%`,
+                          top: `${y}%`,
+                          "--beat": `${-0.23 * i}s`,
+                        } as CSSProperties
+                      }
+                    >
+                      <Flier />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <ul className={styles.outings}>
+                {outings.map((outing) => (
+                  <li key={outing.name}>
+                    <span className={styles.outingName}>
+                      {outing.href ? (
+                        <a href={outing.href}>{outing.name}</a>
+                      ) : (
+                        outing.name
+                      )}
+                    </span>
+                    <span className={styles.outingDate}>{outing.date}</span>
+                    <span className={styles.outingText}>{outing.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 

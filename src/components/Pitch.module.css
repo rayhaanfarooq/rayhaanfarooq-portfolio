@@ -1,0 +1,90 @@
+/* Everything is sized in cqw, so the drawing scales as one piece. */
+.scene {
+  container-type: inline-size;
+}
+
+.room {
+  position: relative;
+  padding: 0 0 21cqw 23cqw;
+}
+
+.screen {
+  position: relative;
+  padding: 5cqw 3cqw 6cqw 9cqw;
+  border: 1.3cqw solid var(--ink);
+  border-radius: 2cqw;
+  background: #fff;
+}
+
+/* The legs it stands on. */
+.screen::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 1.3cqw);
+  left: 22%;
+  width: 56%;
+  height: 8cqw;
+  border: solid var(--ink);
+  border-width: 0 1.3cqw;
+}
+
+.screen dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4cqw 3cqw;
+}
+
+.screen dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.screen dd {
+  font-size: 9.4cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.screen dt {
+  font-size: max(0.9375rem, 3cqw);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.stage {
+  position: absolute;
+  inset: auto 0 0;
+  height: 13cqw;
+  border-radius: 1.6cqw;
+  background: var(--ink);
+}
+
+.goose {
+  position: absolute;
+  bottom: 12.6cqw;
+  left: 0;
+  width: 29cqw;
+}
+
+/* Held in the beak. */
+.pointer {
+  position: absolute;
+  top: 17%;
+  left: 95%;
+  width: 4.6cqw;
+  height: 0.9cqw;
+  border-radius: 1cqw;
+  background: var(--orange);
+  transform: rotate(-24deg);
+  transform-origin: 0 50%;
+}
+
+.audience {
+  position: absolute;
+  right: 2cqw;
+  bottom: 0;
+  display: block;
+  width: 70cqw;
+}
