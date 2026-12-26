@@ -204,20 +204,52 @@ function LeaningTower() {
   );
 }
 
+function Moose() {
+  return (
+    <g>
+      <path stroke="#4d3323" strokeWidth="8" strokeLinecap="round" d="M-20-34V2M20-34V2" />
+      <path stroke="#6b4630" strokeWidth="8" strokeLinecap="round" d="M-32-34V2M9-34V2" />
+      <path fill="#d9b98a" d="M34-84c-4-12-24-10-30-28 8 4 11 4 13 2-3-8-2-14 1-18 3 7 6 10 9 12 1-7 4-11 8-15 4 14 5 30 5 47zM42-84c4-10 20-10 28-26-7 2-10 2-12 0 3-7 3-12 1-16-4 6-7 8-10 10-1-6-3-10-6-13-4 14-5 28-5 45z" />
+      <path fill="#7f553a" d="M-44-42c0-18 14-24 34-24 14 0 20-14 32-20 14-4 26 2 32 14l12 16c4 8-2 15-11 13-9-1-14-7-22-7-6 4-6 12-10 18-4 8-10 10-18 10h-30c-13 0-19-8-19-20z" />
+      <path fill="#6b4630" d="M30-52c6 0 8 4 7 14-6-2-9-7-7-14z" />
+      <circle cx="42" cy="-72" r="2.800" fill="#12372f" />
+      <circle cx="60" cy="-53" r="2" fill="#12372f" />
+    </g>
+  );
+}
+
+/** One of Istanbul's many. */
+function Cat() {
+  return (
+    <g>
+      <path stroke="#4c5861" strokeWidth="7" strokeLinecap="round" fill="none" d="M-12 0c-20 2-26-14-16-26" />
+      <path fill="#5d6b75" d="M-17 5c-6-26 2-46 17-50 15 4 20 26 17 50z" />
+      <path fill="#fff" d="M2 5c-4-16-2-28 6-34 7 6 10 18 9 34z" />
+      <path fill="#5d6b75" d="M-14-52l-2-24 13 9H9l12-9-1 24c0 12-8 18-17 18s-17-6-17-18z" />
+      <path fill="#fff" d="M4-46c4-2 10-2 13 2-2 6-6 9-11 9-4-2-5-7-2-11z" />
+      <circle cx="-2" cy="-54" r="2.600" fill="#12372f" />
+      <circle cx="13" cy="-54" r="2.600" fill="#12372f" />
+      <path fill="#ff9fb0" d="M6-48h6l-3 4z" />
+    </g>
+  );
+}
+
 const items: { at: number; node: ReactNode }[] = [
   { at: -4, node: <Pine /> },
   { at: 5, node: <Pine s={0.8} x={-6} /> },
   { at: 22, node: <Toronto /> },
-  { at: 46, node: <Balloon /> },
-  { at: 50, node: <Canoe /> },
-  { at: 72, node: <Sailboat /> },
+  { at: 41, node: <Moose /> },
+  { at: 54, node: <Balloon /> },
+  { at: 57, node: <Canoe /> },
+  { at: 74, node: <Sailboat /> },
   { at: 92, node: <Whale /> },
   { at: 112, node: <Lighthouse /> },
   { at: 128, node: <Palm /> },
   { at: 144, node: <Camel /> },
   { at: 160, node: <Palm /> },
   { at: 186, node: <Mountains /> },
-  { at: 210, node: <Tent /> },
+  { at: 208, node: <Tent /> },
+  { at: 218, node: <Cat /> },
   { at: 226, node: <LeaningTower /> },
   { at: 250, node: <Canoe /> },
   { at: 269, node: <EiffelTower /> },
@@ -262,7 +294,7 @@ export function Scenery() {
       ))}
 
       <circle r={RADIUS} fill="var(--sea)" />
-      <path fill="var(--land)" d={land(-100, 40, 105)} />
+      <path fill="var(--land)" d={land(-100, 48, 105)} />
       <path fill="var(--sand)" d={land(104, 175, 100)} />
       <path fill="var(--land)" d={land(172, 240, 120)} />
       <path fill="var(--land)" d="M-150-160c40-50 120-40 150 0 24 34-10 60-50 58-30 0-40 30-76 20-40-10-50-46-24-78z" />

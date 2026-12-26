@@ -1,18 +1,35 @@
+/* Holds the bar's place at the top of the page, since the bar itself floats. */
+.space {
+  flex: none;
+  height: 92px;
+}
+
 .bar {
-  position: relative;
-  z-index: 2;
+  position: fixed;
+  z-index: 10;
+  top: 16px;
+  left: 50%;
   display: flex;
   align-items: center;
-  gap: 32px;
-  min-height: 88px;
+  gap: 36px;
+  width: max-content;
+  padding: 8px 8px 8px 26px;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  border-radius: 32px;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 12px 28px -14px rgb(18 55 47 / 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  transform: translateX(-50%);
 }
 
 .home {
+  padding-block: 10px 6px;
   text-decoration: none;
 }
 
 .wordmark {
-  font-size: 1.625rem;
+  font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -32,14 +49,19 @@
   transform: rotate(-360deg);
 }
 
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
 .nav {
   display: flex;
-  gap: 30px;
-  margin-left: auto;
+  gap: 28px;
 }
 
 .nav a {
-  padding-block: 12px;
+  padding-block: 11px 9px;
   font-weight: 650;
   text-decoration: none;
 }
@@ -55,43 +77,80 @@
   padding-inline: 22px;
 }
 
-/* The links move over beside the name, clear of the badge's strap. */
-@media (max-width: 1280px) {
-  .bar {
-    gap: 28px;
-  }
-
-  .nav {
-    gap: 22px;
-    margin-left: 0;
-  }
-
-  .resume {
-    margin-left: auto;
-  }
+.toggle {
+  display: none;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
+  .space {
+    height: 84px;
+  }
+
   .bar {
+    top: 12px;
     flex-wrap: wrap;
-    gap: 0 16px;
-    padding-top: 16px;
+    justify-content: space-between;
+    gap: 0;
+    width: calc(100% - 24px);
+    padding: 6px 6px 6px 20px;
+    border-radius: 29px;
   }
 
   .wordmark {
     font-size: 1.375rem;
   }
 
-  .nav {
-    order: 1;
+  .toggle {
+    display: block;
+    min-height: 44px;
+    padding: 3px 20px 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .toggle:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .menu {
+    display: none;
     width: 100%;
-    margin-left: 0;
+    padding: 10px 14px 14px 0;
+  }
+
+  .menu[data-open="true"] {
+    display: block;
+  }
+
+  /* More to read through once it's open, so less of the page shows. */
+  .bar:has([data-open="true"]) {
+    background: rgb(255 255 255 / 0.8);
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav a {
+    padding-block: 12px 10px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.25rem;
   }
 
   .resume {
-    min-height: 44px;
-    margin-left: auto;
-    padding-inline: 18px;
+    width: 100%;
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bar {
+    background: #fff;
   }
 }
 

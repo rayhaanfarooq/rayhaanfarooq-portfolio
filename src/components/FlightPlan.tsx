@@ -1,3 +1,4 @@
+import { Bee, Stork } from "@/components/Animals";
 import { FlyingGoose } from "@/components/Goose";
 import type { agentic } from "@/content/site";
 import type { CSSProperties } from "react";
@@ -6,11 +7,11 @@ import styles from "./FlightPlan.module.css";
 /** Where the numbered stops sit along the route, out of 1200. */
 const stops = [30, 330, 630, 930];
 
-/** One goose per lane, as [% across, % down]. */
+/** Who flies each lane, and where: [% across, % down]. */
 const lanes = [
-  [65, 16],
-  [63, 49],
-  [65, 82],
+  { Flier: Stork, x: 65, y: 16 },
+  { Flier: FlyingGoose, x: 63, y: 49 },
+  { Flier: Bee, x: 65, y: 82 },
 ];
 
 /**
@@ -37,15 +38,15 @@ export function FlightPlan({ steps }: { steps: typeof agentic.steps }) {
             </g>
           ))}
         </svg>
-        {lanes.map(([x, y], i) => (
+        {lanes.map(({ Flier, x, y }, i) => (
           <div
             key={y}
-            className={styles.goose}
+            className={styles.flier}
             style={
               { left: `${x}%`, top: `${y}%`, "--beat": `${-0.23 * i}s` } as CSSProperties
             }
           >
-            <FlyingGoose />
+            <Flier />
           </div>
         ))}
       </div>
@@ -64,9 +65,9 @@ export function FlightPlan({ steps }: { steps: typeof agentic.steps }) {
             <p>{step.text}</p>
             {!step.me && (
               <div className={styles.trio} aria-hidden="true">
-                {lanes.map((_, i) => (
+                {lanes.map(({ Flier }, i) => (
                   <div key={i} style={{ "--beat": `${-0.23 * i}s` } as CSSProperties}>
-                    <FlyingGoose />
+                    <Flier />
                   </div>
                 ))}
               </div>

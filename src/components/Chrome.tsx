@@ -1,5 +1,8 @@
+"use client";
+
 import { me } from "@/content/site";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import styles from "./Chrome.module.css";
 
 /** The hero's planet, small enough to be a letter. */
@@ -28,21 +31,55 @@ export function Wordmark() {
   );
 }
 
+/** Floats over the page and follows it down. On phones the links fold into a menu. */
 export function Header() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <header className={`wrap ${styles.bar}`}>
-      <Link href="/" className={styles.home}>
-        <Wordmark />
-      </Link>
-      <nav className={styles.nav} aria-label="Main">
-        <Link href="/#work">Work</Link>
-        <Link href="/#projects">Projects</Link>
-        <Link href="/blog">Blog</Link>
-        <Link href="/#about">About</Link>
-      </nav>
-      <a className={`button ${styles.resume}`} href={me.resume}>
-        Résumé
-      </a>
+    <header className={styles.space}>
+      <div className={styles.bar}>
+        <Link href="/" className={styles.home} onClick={close}>
+          <Wordmark />
+        </Link>
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+        <div id="menu" className={styles.menu} data-open={open}>
+          <nav className={styles.nav} aria-label="Main">
+            <Link href="/#work" onClick={close}>
+              Work
+            </Link>
+            <Link href="/#projects" onClick={close}>
+              Projects
+            </Link>
+            <Link href="/blog" onClick={close}>
+              Blog
+            </Link>
+            <Link href="/#about" onClick={close}>
+              About
+            </Link>
+          </nav>
+          <a className={`button ${styles.resume}`} href={me.resume}>
+            Résumé
+          </a>
+        </div>
+      </div>
     </header>
   );
 }

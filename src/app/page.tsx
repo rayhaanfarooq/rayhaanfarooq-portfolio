@@ -1,3 +1,10 @@
+import {
+  Bee,
+  Butterfly,
+  Parrot,
+  SleepingFox,
+  Stork,
+} from "@/components/Animals";
 import { CarryOn } from "@/components/CarryOn";
 import { Header, Wordmark } from "@/components/Chrome";
 import { EmailIcon, GitHubIcon, LinkedInIcon } from "@/components/ContactIcons";
@@ -26,14 +33,14 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import styles from "./page.module.css";
 
-/** Where each goose sits in the V, as [% across, % down]. The leader is last. */
+/** Who flies where in the V: [% across, % down]. The leader is last. */
 const flock = [
-  [0, 0],
-  [21, 15],
-  [42, 31],
-  [6, 88],
-  [27, 70],
-  [64, 49],
+  { Flier: Butterfly, x: 0, y: 0 },
+  { Flier: Stork, x: 21, y: 15 },
+  { Flier: FlyingGoose, x: 42, y: 31 },
+  { Flier: Bee, x: 6, y: 88 },
+  { Flier: Parrot, x: 27, y: 70 },
+  { Flier: FlyingGoose, x: 64, y: 49 },
 ];
 
 function Camp() {
@@ -262,7 +269,7 @@ export default async function Home() {
                 </p>
               </div>
               <div className={styles.stamp}>
-                <FlyingGoose />
+                <Parrot />
               </div>
             </div>
           </div>
@@ -309,15 +316,14 @@ export default async function Home() {
               <div>
                 <h2>Community</h2>
                 <p className={styles.flockText}>
-                  Geese don’t fly alone. For two years I ran sponsorship for
+                  Nobody flies alone. For two years I ran sponsorship for
                   cuHacking and Hack the Hill, two of Ottawa’s largest
                   hackathons. We raised <strong>over $110,000</strong> and
-                  hosted <strong>1,400+ people</strong>. I also build software
-                  for the Carleton Computer Science Society.
+                  hosted <strong>1,400+ people</strong>.
                 </p>
               </div>
               <div className={styles.flock} aria-hidden="true">
-                {flock.map(([x, y], i) => (
+                {flock.map(({ Flier, x, y }, i) => (
                   <div
                     key={i}
                     style={
@@ -328,7 +334,7 @@ export default async function Home() {
                       } as CSSProperties
                     }
                   >
-                    <FlyingGoose />
+                    <Flier />
                   </div>
                 ))}
               </div>
@@ -455,6 +461,7 @@ export default async function Home() {
         </div>
         <div className={styles.camp} aria-hidden="true">
           <Camp />
+          <SleepingFox className={styles.sleeper} />
           <SleepingGoose className={styles.sleeper} />
         </div>
         <div className={styles.ground}>

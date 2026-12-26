@@ -31,6 +31,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 24px; /* keeps headings clear of the floating bar */
   -webkit-text-size-adjust: 100%;
 }
 

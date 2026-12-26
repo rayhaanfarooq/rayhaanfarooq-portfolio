@@ -44,7 +44,7 @@
   text-anchor: middle;
 }
 
-.goose {
+.flier {
   position: absolute;
   width: 11%;
   transform: translate(-50%, -50%);
