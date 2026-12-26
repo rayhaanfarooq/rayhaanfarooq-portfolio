@@ -11,6 +11,7 @@ import { EmailIcon, GitHubIcon, LinkedInIcon } from "@/components/ContactIcons";
 import { FlightPlan } from "@/components/FlightPlan";
 import { FlyingGoose, SleepingGoose } from "@/components/Goose";
 import { Passport } from "@/components/Passport";
+import { PauseOffscreen } from "@/components/PauseOffscreen";
 import { Planet } from "@/components/Planet";
 import { PostcardArt } from "@/components/PostcardArt";
 import { Stickers } from "@/components/Stickers";
@@ -135,6 +136,7 @@ export default async function Home() {
 
   return (
     <>
+      <PauseOffscreen />
       <main>
         <div className={styles.hero}>
           <Header />

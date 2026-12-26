@@ -15,6 +15,7 @@ const STRIDE = 7.5; // degrees of planet covered by one full step cycle
 export function Planet() {
   const root = useRef<HTMLDivElement>(null);
   const world = useRef<SVGSVGElement>(null);
+  const walker = useRef<HTMLDivElement>(null);
   const motion = useRef({
     angle: 0,
     speed: 0,
@@ -36,7 +37,8 @@ export function Planet() {
   useEffect(() => {
     const el = root.current;
     const globe = world.current;
-    if (!el || !globe) return;
+    const goose = walker.current;
+    if (!el || !globe || !goose) return;
 
     const m = motion.current;
     let frame = 0;
@@ -54,9 +56,10 @@ export function Planet() {
 
       const step = Math.sin((m.angle / STRIDE) * Math.PI * 2);
       globe.style.transform = `rotate(${m.angle.toFixed(3)}deg)`;
-      el.style.setProperty("--step", step.toFixed(3));
+      // Set on the goose alone, so the scenery isn't restyled every frame.
+      goose.style.setProperty("--step", step.toFixed(3));
       if (Math.abs(m.speed) > 1) {
-        el.style.setProperty("--face", m.speed > 0 ? "-1" : "1");
+        goose.style.setProperty("--face", m.speed > 0 ? "-1" : "1");
       }
       frame = requestAnimationFrame(tick);
     };
@@ -119,7 +122,7 @@ export function Planet() {
           <Scenery />
         </svg>
       </div>
-      <div className={styles.walker} aria-hidden="true">
+      <div className={styles.walker} ref={walker} aria-hidden="true">
         <WalkingGoose />
       </div>
       <button

@@ -207,10 +207,7 @@
   top: calc(var(--nudge) * 0.7);
   margin: -3px; /* close enough to overlap a little */
   z-index: 0;
-  filter: drop-shadow(0 2px 2px rgb(18 55 47 / 0.35));
-  transition:
-    translate 0.5s cubic-bezier(0.3, 1.3, 0.5, 1),
-    filter 0.2s;
+  transition: translate 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -222,8 +219,17 @@
   display: block;
   padding: var(--edge);
   background: #fff;
+  box-shadow: 0 2px 4px rgb(18 55 47 / 0.35);
   transform: rotate(var(--tilt));
-  transition: transform 0.25s cubic-bezier(0.3, 1.9, 0.5, 1);
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.9, 0.5, 1),
+    box-shadow 0.2s;
+}
+
+/* Hexagons are clipped, which cuts off a box-shadow. Filters are slow to draw
+   in Safari, so nothing else uses one. */
+.sticker[data-shape="hexagon"] {
+  filter: drop-shadow(0 2px 2px rgb(18 55 47 / 0.35));
 }
 
 .sticker:hover .paper {
@@ -231,11 +237,15 @@
 }
 
 .sticker[data-held] {
-  filter: drop-shadow(0 16px 12px rgb(18 55 47 / 0.35));
   cursor: grabbing;
 }
 
+.sticker[data-shape="hexagon"][data-held] {
+  filter: drop-shadow(0 16px 12px rgb(18 55 47 / 0.35));
+}
+
 .sticker[data-held] .paper {
+  box-shadow: 0 16px 24px rgb(18 55 47 / 0.35);
   transform: rotate(calc(var(--tilt) * -1)) scale(1.18);
 }
 
@@ -335,6 +345,11 @@
   width: 92px;
   height: auto;
   fill: none;
+}
+
+/* It's a picture of a goose. Flapping made Safari redraw every sticker. */
+.goose .face * {
+  animation: none;
 }
 
 /* Nothing under the logo, so it can fill the sticker. */

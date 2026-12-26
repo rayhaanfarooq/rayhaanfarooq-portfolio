@@ -122,6 +122,11 @@ button {
   outline-color: var(--ink);
 }
 
+/* Set by PauseOffscreen. */
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
