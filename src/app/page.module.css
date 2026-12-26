@@ -442,8 +442,10 @@
 
 /* Skills ----------------------------------------------------------------- */
 
+/* Stickers fly in from past the edge, which would widen the page on phones. */
 .skills {
   padding-block: var(--section);
+  overflow-x: clip;
 }
 
 /* Résumé ----------------------------------------------------------------- */

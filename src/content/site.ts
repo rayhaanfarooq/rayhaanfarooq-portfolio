@@ -8,7 +8,7 @@ export const me = {
   email: "rayhaanfarooq@outlook.com",
   github: "https://github.com/rayhaanfarooq",
   linkedin: "https://www.linkedin.com/in/rayhaanfarooq/",
-  resume: "/documents/Rayhaan_Farooq_Resume_F26.pdf",
+  resume: "/documents/Rayhaan_Farooq_Resume_2027.pdf",
 };
 
 export type Tint = "orange" | "yellow" | "blue" | "pink" | "green";
@@ -28,12 +28,12 @@ export type Stop = {
   post?: { slug: string; label: string };
 };
 
-/** Newest first. Two or three short points each; the résumé has the rest. */
+/** Newest first. Up to four short points each; the résumé has the rest. */
 export const stops: Stop[] = [
   {
     code: "YYZ",
     city: "Toronto",
-    dates: "Incoming, Winter 2027",
+    dates: "Incoming, Jan to Apr 2027",
     tint: "orange",
     company: "Loblaw Digital",
     logo: "/logos/loblaw-digital.png",
@@ -51,9 +51,10 @@ export const stops: Stop[] = [
     logo: "/logos/fullscript.png",
     role: "Software Engineer Intern, AI Agents",
     points: [
-      "Led Storefront Protocols, which brought AI into a marketing tool used by **125,000 practitioners**.",
-      "Built the clinical research pipeline behind Assist, an AI agent. It uses **80% fewer evidence tokens** and answers follow-ups 5 seconds faster.",
-      "Slimmed down a wordy MCP tool, cutting biomarker payloads by **95%**.",
+      "Led Storefront Protocols for Assist, an AI agent, from start to finish. Practitioners made **1,390 protocols** with it in two weeks, building them 70 to 85% faster.",
+      "Designed the workflow Assist uses to propose protocols. It went from **34 to 514 calls a day** in its first week.",
+      "Brought a clinical database into Assist’s research, cutting what the model reads by **95 to 99%** and that step’s AI costs by over 90%.",
+      "Built evals that catch prompts getting worse, and tracing that uncovered **5 to 15% of AI spend** nobody could see.",
     ],
     post: {
       slug: "building-storefront-protocols-with-ai-at-fullscript",
@@ -67,7 +68,7 @@ export const stops: Stop[] = [
     tint: "yellow",
     company: "Shopify",
     logo: "/logos/shopify.png",
-    role: "Software Engineer Intern, Talent Engineering",
+    role: "Software Engineer Intern, People, HR & Talent Engineering",
     points: [
       "Built the matching engine that places interns on teams. A four-week job now takes **under 10 minutes**.",
       "Built a Rails platform that replaced **15+ spreadsheets** for 300+ interns and 40+ staff.",
@@ -297,10 +298,8 @@ export const skills: { topic: string; on: Luggage; words: string[] }[] = [
     words: [
       "PostgreSQL",
       "MySQL",
-      "Redis",
       "Kafka",
       "OpenSearch",
-      "Elasticsearch",
       "Turbopuffer",
       "AWS",
       "GCP",
