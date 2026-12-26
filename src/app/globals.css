@@ -1,203 +1,137 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:root {
+  --sky: #ffc3cd;
+  --paper: #fff7f3;
+  --ink: #12372f;
+  --ink-soft: #47645c;
+  --land: #3fa86b;
+  --land-dark: #23794c;
+  --sea: #7cc9ec;
+  --sand: #f6cf7d;
+  --orange: #ff6d3a;
+  --orange-dark: #d94c1d;
+  --yellow: #ffd24a;
+  --pink: #ff9fb0;
+  --night: #0e2b3d;
 
-@layer base {
-  :root {
-    --background: 40 20% 98%;
-    --foreground: 240 10% 6%;
+  --rule: rgb(18 55 47 / 0.2);
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 6%;
+  --font: var(--font-overpass), system-ui, sans-serif;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 6%;
-
-    --primary: 240 10% 6%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 240 5% 94%;
-    --secondary-foreground: 240 10% 10%;
-
-    --muted: 240 5% 94%;
-    --muted-foreground: 240 4% 42%;
-
-    --accent: 214 95% 95%;
-    --accent-foreground: 240 10% 10%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 6% 89%;
-    --input: 240 6% 89%;
-    --ring: 221 83% 53%;
-
-    --brand: 221 83% 53%;
-    --spotlight: 217 91% 60% / 0.08;
-    --grid: 240 10% 6%;
-
-    --radius: 1rem;
-  }
-
-  .dark {
-    --background: 240 10% 3.6%;
-    --foreground: 0 0% 96%;
-
-    --card: 240 8% 6%;
-    --card-foreground: 0 0% 96%;
-
-    --popover: 240 8% 6%;
-    --popover-foreground: 0 0% 96%;
-
-    --primary: 0 0% 96%;
-    --primary-foreground: 240 10% 4%;
-
-    --secondary: 240 5% 11%;
-    --secondary-foreground: 0 0% 96%;
-
-    --muted: 240 5% 11%;
-    --muted-foreground: 240 5% 62%;
-
-    --accent: 217 50% 14%;
-    --accent-foreground: 0 0% 96%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 5% 14%;
-    --input: 240 5% 14%;
-    --ring: 213 94% 68%;
-
-    --brand: 213 94% 68%;
-    --spotlight: 213 94% 68% / 0.07;
-    --grid: 0 0% 100%;
-  }
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --section: clamp(64px, 7.5vw, 108px);
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.25rem, 3.8vw, 3.25rem);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 3px 26px 0; /* Overpass sits a little high on its line */
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  background: #20564a;
+}
+
+.button:focus-visible {
+  outline-color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
-    min-height: 100vh;
-    position: relative;
-  }
-  ::selection {
-    background: rgba(59, 130, 246, 0.25);
-  }
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-}
-
-@layer utilities {
-  .font-display {
-    font-family: var(--font-display), var(--font-sans), Arial, sans-serif;
-  }
-
-  .accent-word {
-    color: hsl(var(--brand));
-  }
-
-  .section-shell {
-    @apply relative overflow-hidden rounded-3xl border border-border bg-card;
-  }
-
-  .glass-panel {
-    @apply rounded-2xl border border-white/15 bg-black/30 backdrop-blur-xl;
-  }
-
-  .section-kicker {
-    @apply inline-flex items-center gap-2 font-mono text-[0.7rem] font-medium uppercase tracking-[0.2em] text-muted-foreground;
-  }
-
-  .section-kicker::before {
-    content: "";
-    @apply h-px w-6 bg-brand;
-  }
-
-  .mask-radial {
-    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
-  }
-
-  .mask-fade-b {
-    mask-image: linear-gradient(to bottom, #000 40%, transparent);
-  }
-
-  .mask-fade-x {
-    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  }
-}
-
-h3 code {
-  @apply !text-lg md:!text-xl;
-}
-
-pre {
-  @apply !px-0 rounded-lg overflow-x-auto py-4;
-}
-
-pre [data-line] {
-  @apply px-4;
-}
-
-code {
-  @apply text-sm md:text-base !leading-loose font-mono;
-}
-
-pre > code {
-  counter-reset: line;
-}
-
-code[data-theme*=" "],
-code[data-theme*=" "] span {
-  color: var(--shiki-light);
-  background-color: var(--shiki-light-bg);
-}
-
-@media (prefers-color-scheme: dark) {
-  code[data-theme*=" "],
-  code[data-theme*=" "] span {
-    color: var(--shiki-dark);
-    background-color: var(--shiki-dark-bg);
-  }
-}
-
-code[data-line-numbers] {
-  counter-reset: line;
-}
-
-code[data-line-numbers] > [data-line]::before {
-  counter-increment: line;
-  content: counter(line);
-  @apply inline-block w-4 mr-4 text-right text-gray-500;
-}
-
-code {
-  counter-reset: line;
-}
-
-code > [data-line]::before {
-  counter-increment: line;
-  content: counter(line);
-  @apply inline-block w-4 mr-4 text-right text-gray-500;
-}
-
-code[data-line-numbers-max-digits="2"] > [data-line]::before {
-  width: 2rem;
-}
-
-code[data-line-numbers-max-digits="3"] > [data-line]::before {
-  width: 3rem;
 }

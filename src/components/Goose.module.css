@@ -1,0 +1,141 @@
+.goose {
+  display: block;
+  overflow: visible;
+}
+
+.black {
+  fill: #1d2422;
+}
+
+.white {
+  fill: #fff;
+}
+
+.cream {
+  fill: #f3e3c9;
+}
+
+.brown {
+  fill: #a87b55;
+}
+
+.wing {
+  fill: #7e5638;
+}
+
+.feathers {
+  fill: none;
+  stroke: #a87b55;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.beak {
+  fill: #47504d;
+}
+
+.neck,
+.neckFlying,
+.neckSleeping {
+  fill: none;
+  stroke: #1d2422;
+  stroke-linecap: round;
+}
+
+.neck {
+  stroke-width: 22;
+}
+
+.neckFlying {
+  stroke-width: 15;
+}
+
+.neckSleeping {
+  stroke-width: 20;
+}
+
+.closedEye {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.leg {
+  fill: none;
+  stroke: #2f3835;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.foot {
+  fill: #2f3835;
+}
+
+.legNear {
+  transform-origin: 68px 132px;
+  transform: rotate(calc(var(--step, 0) * -20deg));
+}
+
+.legFar {
+  transform-origin: 88px 132px;
+  transform: rotate(calc(var(--step, 0) * 20deg));
+}
+
+.head {
+  transform-origin: 116px 104px;
+  transform: rotate(calc(var(--step, 0) * 2.5deg));
+}
+
+.packBody {
+  fill: var(--orange);
+  stroke: none;
+}
+
+path.packBody {
+  stroke: var(--orange);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.packShade {
+  fill: var(--orange-dark);
+}
+
+.strap {
+  fill: none;
+  stroke: var(--orange-dark);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.roll {
+  fill: var(--yellow);
+}
+
+.rollLines {
+  fill: none;
+  stroke: #c98d14;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.flapNear,
+.flapFar {
+  transform-origin: 80px 62px;
+  animation: flap 0.62s ease-in-out infinite alternate;
+  animation-delay: var(--beat, 0s);
+}
+
+@keyframes flap {
+  to {
+    transform: scaleY(-0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flapNear,
+  .flapFar {
+    animation: none;
+  }
+}

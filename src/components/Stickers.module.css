@@ -1,0 +1,464 @@
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 68px) clamp(28px, 4vw, 60px);
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+/* Things in a row share a height, so their names and feet line up. */
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.group h3 {
+  margin-bottom: 18px;
+  font-size: 1.625rem;
+  text-align: center;
+}
+
+.thing {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.parts {
+  position: absolute;
+  inset: 0;
+}
+
+.parts > * {
+  position: absolute;
+}
+
+.surface {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Laptop, shut, seen from the back ---------------------------------------- */
+
+.thing[data-thing="laptop"] {
+  padding: 0 18px 24px;
+}
+
+.thing[data-thing="laptop"] .surface {
+  padding: 30px 14px;
+  border: 3px solid #a9b9bd;
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  background: #cbd8da;
+}
+
+.base {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 24px;
+  border-radius: 6px 6px 20px 20px;
+  background: linear-gradient(#8fa1a6 0 7px, #b4c3c7 7px);
+}
+
+/* Skincare bag ------------------------------------------------------------ */
+
+.thing[data-thing="skincare"] {
+  padding-top: 84px;
+}
+
+.thing[data-thing="skincare"] .surface {
+  padding: 40px 20px 26px;
+  border-radius: 26px 26px 64px 64px;
+  background: linear-gradient(#ff8199 0 26px, transparent 26px), var(--pink);
+}
+
+.bottles {
+  top: 0;
+  left: 50%;
+  width: min(300px, 74%);
+  transform: translateX(-50%);
+}
+
+.zip {
+  z-index: 1;
+  top: 93px;
+  right: 30px;
+  left: 30px;
+  height: 8px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 5px, var(--yellow) 5px 10px);
+}
+
+.zip::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 26px;
+  width: 15px;
+  height: 34px;
+  border-radius: 5px 5px 9px 9px;
+  background: var(--yellow);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+/* Passport ---------------------------------------------------------------- */
+
+.thing[data-thing="passport"] {
+  max-width: 500px;
+  padding: 0 9px 9px 0;
+}
+
+/* The pages, showing past the cover. */
+.thing[data-thing="passport"]::before {
+  content: "";
+  position: absolute;
+  inset: 9px 0 0 9px;
+  border-radius: 10px 26px 26px 10px;
+  background: repeating-linear-gradient(90deg, #e9dfc8 0 2px, #fffaf0 2px 4px);
+  box-shadow: 0 0 0 2px #d9cba8;
+}
+
+.thing[data-thing="passport"] .surface {
+  padding: 136px 18px 88px 34px;
+  border-radius: 10px 26px 26px 10px;
+  background: linear-gradient(90deg, #16325a 0 18px, transparent 18px), #1d3f6e;
+}
+
+.emblem {
+  z-index: 1;
+  top: 24px;
+  left: 50%;
+  width: 84px;
+  fill: none;
+  stroke: #f0c65a;
+  stroke-width: 4;
+  transform: translateX(-50%);
+}
+
+.cover {
+  z-index: 1;
+  right: 9px;
+  bottom: 32px;
+  left: 9px;
+  color: #f0c65a;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Backpack ---------------------------------------------------------------- */
+
+.thing[data-thing="backpack"] {
+  max-width: 560px;
+  padding: 74px 38px 0;
+}
+
+.thing[data-thing="backpack"] .surface {
+  padding: 34px 14px 30px;
+  border-radius: 74px 74px 40px 40px;
+  background: linear-gradient(transparent 58%, var(--orange-dark) 58% calc(58% + 9px), transparent calc(58% + 9px)),
+    var(--orange);
+}
+
+.loop {
+  top: 0;
+  left: calc(50% - 46px);
+  width: 92px;
+  height: 70px;
+  border: 13px solid var(--orange-dark);
+  border-bottom: 0;
+  border-radius: 40px 40px 0 0;
+}
+
+.bedroll {
+  top: 26px;
+  right: 17%;
+  left: 17%;
+  height: 60px;
+  border-radius: 30px;
+  background:
+    linear-gradient(90deg, transparent 22%, var(--orange-dark) 22% 26%, transparent 26% 74%, var(--orange-dark) 74% 78%, transparent 78%),
+    var(--yellow);
+}
+
+.sides {
+  right: 0;
+  bottom: 22px;
+  left: 0;
+  height: 42%;
+  border-radius: 26px;
+  background: var(--orange-dark);
+}
+
+/* Stickers ---------------------------------------------------------------- */
+
+.sticker {
+  --edge: 5px;
+  position: relative;
+  top: calc(var(--nudge) * 0.7);
+  margin: -3px; /* close enough to overlap a little */
+  z-index: 0;
+  filter: drop-shadow(0 2px 2px rgb(18 55 47 / 0.35));
+  transition:
+    translate 0.5s cubic-bezier(0.3, 1.3, 0.5, 1),
+    filter 0.2s;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* White paper, cut a little outside the print. */
+.paper {
+  display: block;
+  padding: var(--edge);
+  background: #fff;
+  transform: rotate(var(--tilt));
+  transition: transform 0.25s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+
+.sticker:hover .paper {
+  transform: rotate(0deg) scale(1.1);
+}
+
+.sticker[data-held] {
+  filter: drop-shadow(0 16px 12px rgb(18 55 47 / 0.35));
+  cursor: grabbing;
+}
+
+.sticker[data-held] .paper {
+  transform: rotate(calc(var(--tilt) * -1)) scale(1.18);
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--back);
+  color: var(--front);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.face > svg {
+  display: block;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  fill: currentColor;
+}
+
+.sticker[data-shape="tile"] .paper {
+  border-radius: 20px;
+}
+
+.sticker[data-shape="tile"] .face {
+  min-width: 94px;
+  height: 94px;
+  padding-inline: 10px;
+  border-radius: 15px;
+}
+
+.sticker[data-shape="round"] .paper,
+.sticker[data-shape="round"] .face {
+  border-radius: 50%;
+}
+
+.sticker[data-shape="round"] .face {
+  width: 106px;
+  height: 106px;
+}
+
+.sticker[data-shape="hexagon"] .paper,
+.sticker[data-shape="hexagon"] .face {
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+.sticker[data-shape="hexagon"] .face {
+  width: 124px;
+  height: 108px;
+}
+
+.sticker[data-shape="hexagon"] .face > svg {
+  width: 38px;
+  height: 38px;
+}
+
+.sticker[data-shape="pill"] .paper,
+.sticker[data-shape="pill"] .face {
+  border-radius: 999px;
+}
+
+.sticker[data-shape="pill"] .face {
+  flex-direction: row;
+  gap: 10px;
+  height: 58px;
+  padding-inline: 20px;
+  font-size: 1.1875rem;
+}
+
+.sticker[data-shape="pill"] .face > svg {
+  width: 30px;
+  height: 30px;
+}
+
+.sticker[data-shape="word"] .paper {
+  border-radius: 10px;
+}
+
+.sticker[data-shape="word"] .face {
+  height: 58px;
+  padding: 5px 16px 0;
+  border-radius: 6px;
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+
+.goose .face {
+  background: var(--sky);
+}
+
+.goose .face > svg {
+  width: 92px;
+  height: auto;
+  fill: none;
+}
+
+/* Nothing under the logo, so it can fill the sticker. */
+.sticker[data-logo-only] .face > svg {
+  width: 62px;
+  height: 62px;
+}
+
+/* Slapped on, one after another. */
+.surface[data-phase="waiting"] .paper {
+  opacity: 0;
+}
+
+.surface[data-phase="sticking"] .paper {
+  animation: slap 0.32s cubic-bezier(0.3, 1.5, 0.6, 1) calc(var(--i) * 32ms)
+    backwards;
+}
+
+@keyframes slap {
+  from {
+    opacity: 0;
+    transform: rotate(calc(var(--tilt) * 4)) scale(1.9);
+  }
+}
+
+.foot button {
+  min-height: 44px;
+  padding: 3px 18px 0;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.foot button:hover {
+  background: var(--yellow);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sticker {
+    --edge: 4px;
+    top: calc(var(--nudge) * 0.3);
+    margin: -1px;
+  }
+
+  .face {
+    gap: 5px;
+    font-size: 0.75rem;
+  }
+
+  .face > svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .sticker[data-shape="tile"] .face {
+    min-width: 72px;
+    height: 72px;
+    padding-inline: 7px;
+  }
+
+  .sticker[data-shape="round"] .face {
+    width: 80px;
+    height: 80px;
+  }
+
+  .sticker[data-shape="hexagon"] .face {
+    width: 94px;
+    height: 82px;
+  }
+
+  .sticker[data-shape="hexagon"] .face > svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .sticker[data-shape="pill"] .face {
+    height: 44px;
+    padding-inline: 12px;
+    gap: 7px;
+    font-size: 0.9375rem;
+  }
+
+  .sticker[data-shape="pill"] .face > svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sticker[data-shape="word"] .face {
+    height: 46px;
+    font-size: 1.375rem;
+  }
+
+  .sticker[data-logo-only] .face > svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .goose .face > svg {
+    width: 68px;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker,
+  .paper {
+    transition: none;
+  }
+}

@@ -1,44 +1,14 @@
+# Rayhaan Farooq's portfolio
 
+```bash
+npm install
+npm run dev
+```
 
-# Portfolio 
+- **Words, jobs, projects and links:** `src/content/site.ts`, plus the headlines in `src/app/page.tsx`.
+- **Blog posts:** add an `.mdx` file to `content/`.
+- **Colours and type:** the variables at the top of `src/app/globals.css`, fonts in `src/app/layout.tsx`.
+- **What stands on the planet:** `src/components/Scenery.tsx`. Each drawing has an angle saying where it goes.
+- **Link preview image:** `src/app/opengraph-image.png` is a 1200 × 630 screenshot of the hero.
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed using GitHub
-
-# Features
-
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Responsive for different devices
-- Optimized for Next.js and Vercel
-
-# Getting Started Locally
-
-1. Clone this repository to your local machine:
-
-   ```bash
-   git clone https://github.com/rayhaanfarooq/rayhaanfarooq-portfolio
-   ```
-
-2. Move to the cloned directory
-
-   ```bash
-   cd rayhaanfarooq-portfolio
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Start the local Server:
-
-   ```bash
-   npm start
-   ```
-
-5. Open the [Config file](./src/data/resume.tsx) and make changes
-
-# License
-
-Licensed under the [MIT license](https://github.com/dillionverma/portfolio/blob/main/LICENSE.md).
+Licensed under the [MIT license](./LICENSE).

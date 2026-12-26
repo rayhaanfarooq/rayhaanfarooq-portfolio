@@ -1,0 +1,101 @@
+/* --r is the planet's radius; the page decides where the planet sits. */
+.planet {
+  --step: 0;
+  --face: 1;
+  position: relative;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+}
+
+.globe {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.globe:active {
+  cursor: grabbing;
+}
+
+.world {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  will-change: transform;
+}
+
+.windows {
+  fill: none;
+  stroke: rgb(18 55 47 / 0.35);
+  stroke-width: 5;
+}
+
+.waves {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.spout {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.balloon {
+  animation: drift 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(-14px);
+  }
+}
+
+.walker {
+  position: absolute;
+  bottom: calc(100% - var(--r) * 0.012);
+  left: 50%;
+  width: calc(var(--r) * 0.44);
+  transform: translateX(-50%) scaleX(var(--face));
+  transition: transform 0.25s;
+  pointer-events: none;
+}
+
+.toggle {
+  position: absolute;
+  top: calc(var(--r) * 0.5);
+  left: 50%;
+  min-height: 44px;
+  padding: 3px 18px 0;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--yellow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balloon {
+    animation: none;
+  }
+
+  .walker {
+    transition: none;
+  }
+}

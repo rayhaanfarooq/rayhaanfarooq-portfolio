@@ -1,29 +1,24 @@
-import { getPost } from "@/data/blog";
-import { DATA } from "@/data/resume";
+import { Header } from "@/components/Chrome";
+import { me } from "@/content/site";
+import { getBlogPosts, getPost } from "@/data/blog";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeftIcon } from "lucide-react";
+import styles from "../blog.module.css";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: {
-    slug: string;
-  };
-}): Promise<Metadata | undefined> {
-  let post = await getPost(params.slug);
+type Props = { params: { slug: string } };
 
-  let {
-    title,
-    publishedAt: publishedTime,
-    summary: description,
-    image,
-  } = post.metadata;
-  let ogImage = image
-    ? `${DATA.url}${image}`
-    : `${DATA.url}/og?title=${title}`;
+// Only the posts in /content exist; anything else is a 404.
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const posts = await getBlogPosts();
+  return posts.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { metadata, slug } = await getPost(params.slug);
+  const { title, summary: description, publishedAt: publishedTime } = metadata;
 
   return {
     title,
@@ -33,79 +28,54 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime,
-      url: `${DATA.url}/blog/${post.slug}`,
-      images: [{ url: ogImage }],
+      url: `/blog/${slug}`,
+      images: "/opengraph-image.png",
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
-    },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
-export default async function Blog({
-  params,
-}: {
-  params: {
-    slug: string;
-  };
-}) {
-  let post = await getPost(params.slug);
-
-  if (!post) {
-    notFound();
-  }
+export default async function Post({ params }: Props) {
+  const { metadata, slug, source } = await getPost(params.slug);
 
   return (
-    <main className="min-h-[100dvh] pt-32 pb-20">
-      <article className="max-w-2xl mx-auto px-6">
-        <script
-          type="application/ld+json"
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BlogPosting",
-              headline: post.metadata.title,
-              datePublished: post.metadata.publishedAt,
-              dateModified: post.metadata.publishedAt,
-              description: post.metadata.summary,
-              image: post.metadata.image
-                ? `${DATA.url}${post.metadata.image}`
-                : `${DATA.url}/og?title=${post.metadata.title}`,
-              url: `${DATA.url}/blog/${post.slug}`,
-              author: {
-                "@type": "Person",
-                name: DATA.name,
-              },
-            }),
-          }}
-        />
-
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10"
-        >
-          <ArrowLeftIcon className="size-3.5" />
-          Back to blog
-        </Link>
-
-        <header className="mb-10">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
-            {post.metadata.title}
-          </h1>
-          <p className="mt-3 text-sm text-muted-foreground">
-            {formatDate(post.metadata.publishedAt)}
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: metadata.title,
+            datePublished: metadata.publishedAt,
+            description: metadata.summary,
+            url: `${me.url}/blog/${slug}`,
+            author: { "@type": "Person", name: me.name },
+          }),
+        }}
+      />
+      <article>
+        <div className={styles.top}>
+          <Header />
+          <header className={`wrap ${styles.intro}`}>
+            <h1>{metadata.title}</h1>
+            <p>
+              <time dateTime={metadata.publishedAt}>
+                {formatDate(metadata.publishedAt)}
+              </time>
+            </p>
+          </header>
+        </div>
+        <main className="wrap">
+          <div
+            className={styles.prose}
+            dangerouslySetInnerHTML={{ __html: source }}
+          />
+          <p className={styles.back}>
+            <Link href="/blog">All posts</Link>
           </p>
-        </header>
-
-        <div
-          className="prose prose-neutral dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-foreground prose-a:underline-offset-4 max-w-none"
-          dangerouslySetInnerHTML={{ __html: post.source }}
-        />
+        </main>
       </article>
-    </main>
+    </>
   );
 }

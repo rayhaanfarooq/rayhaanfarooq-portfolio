@@ -1,0 +1,145 @@
+---
+title: "Agentic Coding: Building in the Modern World With AI as an Intern"
+publishedAt: "2026-12-26"
+summary: "I plan with an expensive model, build with cheaper ones and review everything in between. Here is how I run several AI agents at once without losing track of the code."
+---
+
+I've been a software engineering intern a few times now. These days, I have interns of my own.
+
+They're AI agents, and treating them like interns is the most useful way I've found to think about agentic coding. A good intern is fast, keen and often surprises you. You still wouldn't give one a vague sentence, walk away and merge whatever came back.
+
+So I don't do that with AI either. I plan the work with it, hand it out in pieces and review what comes back.
+
+## Why an intern?
+
+The comparison holds up better than I expected:
+
+- **It knows a lot, but not about your codebase.** It has seen plenty of React. It hasn't seen the decision your team made last month.
+- **It does what you said.** If that's different from what you meant, you find out in the diff.
+- **It sounds sure of itself, even when it's wrong.** You have to check the work, because the tone won't warn you.
+- **It does much better with a good brief.** So do I.
+
+There's one big difference. A real intern remembers what you taught them yesterday, and an agent starts every new chat from zero. Anything I want it to know has to be written down.
+
+The responsibility stays with me. If my name is on the merge request, it's my code, whoever typed it.
+
+## How I work
+
+This is my agentic SDLC, which is the usual software development life cycle with agents doing part of the work:
+
+| Step | Who does it | What comes out |
+| --- | --- | --- |
+| 1. Plan | An expensive reasoning model and me | A written plan |
+| 2. Review the plan | Me | A plan I agree with |
+| 3. Build | Cheaper models, often several at once | Small, separate changes |
+| 4. Review the code | Me | Something I'm happy to merge |
+
+Two of the four steps are just me reviewing. That's on purpose.
+
+## Spend the money on the plan
+
+I use an expensive reasoning model for planning because that's where mistakes cost the most. A bad line of code is one bad line. A bad assumption in the plan ends up in every file built from it.
+
+I ask for a plan that covers:
+
+- what will change, and where
+- the approach, and what else was considered
+- the edge cases
+- how we'll know it works
+- what we're leaving out
+
+Then I go through it and push back. These are the questions I find most useful:
+
+- Why this approach, and not a simpler one?
+- Does something in the codebase already do this?
+- What are you assuming that I haven't told you?
+- What happens when this fails halfway?
+
+We go back and forth until I agree with it. Changing a sentence in a plan takes seconds. Changing the same decision once it's spread across ten files can take an afternoon.
+
+## Build with a cheaper model
+
+Once the plan is solid, most of the hard thinking is done. What's left is following clear instructions, and a cheaper model can do that well.
+
+It's also a good test of the plan. If a cheaper model keeps getting lost, the plan probably left something out. When that happens, I go back and fix the plan before I write a longer prompt.
+
+## Cut it to a size you can review
+
+I don't hand over a whole project at once. How I split it depends on how big it is:
+
+| Size of the work | How I split it |
+| --- | --- |
+| One change | Section by section |
+| A feature | Merge request by merge request |
+| A whole project | Ticket by ticket |
+
+The aim is the same each time: every piece should be small enough for me to read properly. A 2,000-line diff doesn't get reviewed. It gets scrolled.
+
+## Running several agents at once
+
+With a good plan, some pieces won't depend on each other. Those can go to different agents at the same time.
+
+The part that needs care is choosing them. If two agents are editing the same files, I haven't saved any time. I've made myself a merge conflict. So I agree on the shared parts first, like the types or the API, and then split up the rest.
+
+The real limit is me. I can start agents much faster than I can review their work, so I only run as many as I can keep up with.
+
+## Context hygiene
+
+It's tempting to give an agent everything, just in case. That usually makes it worse, because the important part gets buried.
+
+I saw this from the other side at Fullscript, where I was building the agents. Our clinical research pipeline used 80% fewer evidence tokens and answered follow-ups five seconds faster. I also trimmed a wordy tool so that its biomarker payloads were 95% smaller. In both cases, the work was deciding what the model didn't need to see.
+
+I try to be just as strict when I'm the one using the agent:
+
+- **One job per chat.** When the job changes, I start a new one.
+- **The plan carries the memory.** Decisions go in the plan, so a fresh agent can pick it up without the whole conversation.
+- **Point to files.** "Follow the pattern in this file" beats three paragraphs describing the pattern.
+- **Keep agents in their lane.** Each one gets its own piece and the parts it touches. It doesn't need to know what the others are doing.
+- **Restart when it goes in circles.** A chat full of failed attempts is bad context too.
+
+## Prompt hygiene
+
+A good prompt looks a lot like a good ticket. Mine cover four things: the goal, the context, the limits and what done looks like.
+
+Here's a made-up example:
+
+```text
+Goal: Add a "duplicate" button to the project page.
+
+Context: This is step 2 of the plan in docs/duplicate-project.md.
+The API from step 1 is already merged. Follow the pattern in
+ArchiveButton.tsx.
+
+Limits: Only touch the project page. No new dependencies.
+If the plan looks wrong, stop and tell me.
+
+Done when: The button works, errors show a message, and there are
+tests for both.
+```
+
+My favourite line in there is "If the plan looks wrong, stop and tell me." Without it, an agent will often work around a problem quietly, and I'd much rather hear about it.
+
+## The human in the loop
+
+Review is the step I won't hand over. This is what I look for:
+
+- **Does it do what the plan said?** Extra work nobody asked for counts as a problem.
+- **Do I understand it?** If I can't explain a change, it isn't ready to merge.
+- **Do the tests prove anything?** An agent that misread the task can write tests that agree with it.
+- **Does it fit?** Code can work and still ignore how the rest of the project does things.
+
+An agent can help with a first pass. The decision to merge is still mine.
+
+## The tradeoffs
+
+**It's slower to start.** I might spend a while on a plan before any code exists. For a one-line fix that's silly, so I skip it.
+
+**Reviewing is tiring.** Reading code all day takes more focus than writing it. Smaller pieces help.
+
+**It's easy to get rusty.** If I only ever approve code, I'll get worse at judging it. I still want to understand how everything works, and that includes writing some of it myself.
+
+## What I think this means
+
+AI has made writing code a lot cheaper. Knowing what to build, spotting a bad assumption and deciding whether something is good enough haven't got cheaper at all. Those are the skills I want to keep working on.
+
+I've had some great mentors as an intern. They gave me context, asked hard questions about my plans and read my code properly before it shipped. It turns out that's a pretty good way to work with AI too.

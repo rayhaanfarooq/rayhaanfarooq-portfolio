@@ -1,0 +1,1051 @@
+/* Hero ------------------------------------------------------------------- */
+
+.hero {
+  --r: clamp(300px, 29vw, 480px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 940px);
+  background: var(--sky);
+  overflow: clip;
+}
+
+.heroGrid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding-block: 24px 72px;
+  pointer-events: none;
+}
+
+.copy {
+  max-width: 46%;
+}
+
+.copy > * {
+  pointer-events: auto;
+}
+
+.title {
+  font-size: clamp(2.75rem, 4.3vw, 3.875rem);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+/* The second sentence starts on its own line. */
+.title > span {
+  display: block;
+}
+
+.ships {
+  white-space: nowrap;
+}
+
+.rocketI {
+  position: relative;
+}
+
+/* Sits where the dot of the i would be. */
+.rocket {
+  position: absolute;
+  bottom: 2.16em;
+  left: 62%;
+  font-size: 0.42em;
+  letter-spacing: 0;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.lede {
+  max-width: 38ch;
+  margin: 24px 0 32px;
+  font-size: 1.3125rem;
+  line-height: 1.5;
+}
+
+.planet {
+  position: absolute;
+  right: max(var(--r) * -0.32, 50vw - 1100px);
+  bottom: calc(var(--r) * -0.74);
+}
+
+/* A work badge on a lanyard, hung from the top of the page. */
+.badge {
+  --w: clamp(196px, 18vw, 264px);
+  position: relative;
+  align-self: flex-start;
+  width: var(--w);
+  margin: clamp(0px, 2vw, 28px) 0 0 clamp(16px, 3.4vw, 56px);
+  padding: 34px 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 22px 30px -20px rgb(18 55 47 / 0.6);
+  transform: rotate(2deg);
+  transform-origin: 50% -160px;
+  transition: transform 0.6s cubic-bezier(0.3, 1.8, 0.5, 1);
+  pointer-events: auto;
+}
+
+.badge:hover {
+  transform: rotate(-2deg);
+}
+
+/* The strap, long enough to run off the top. */
+.badge::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 20px);
+  left: calc(50% - 11px);
+  width: 22px;
+  height: 400px;
+  background: var(--orange);
+}
+
+/* The slot it goes through. */
+.badge::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: calc(50% - 24px);
+  width: 48px;
+  height: 9px;
+  border-radius: 9px;
+  background: var(--ink);
+}
+
+.badge img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.badge figcaption {
+  margin-top: 12px;
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.badge figcaption span {
+  display: block;
+  font-weight: 600;
+}
+
+/* Work ------------------------------------------------------------------- */
+
+.work {
+  padding-block: var(--section);
+}
+
+.stops {
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.stop {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 4fr) minmax(0, 7fr);
+  gap: 20px clamp(28px, 4vw, 60px);
+  align-items: start;
+  padding-block: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.educationTitle {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.tag {
+  position: relative;
+  display: grid;
+  padding: 14px 16px 10px 54px;
+  border-radius: 12px;
+  clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 calc(100% - 28px), 0 28px);
+  transform: rotate(-3deg);
+  transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.stops > :nth-child(even) .tag {
+  transform: rotate(2.5deg);
+}
+
+.stop:hover .tag {
+  transform: rotate(0deg);
+}
+
+/* The hole for the strap. */
+.tag::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 20px;
+  height: 20px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  transform: translateY(-50%);
+}
+
+.tag[data-tint="orange"] {
+  background: #ff9a73;
+}
+
+.tag[data-tint="green"] {
+  background: #8fd6a8;
+}
+
+.tag[data-tint="yellow"] {
+  background: var(--yellow);
+}
+
+.tag[data-tint="pink"] {
+  background: var(--pink);
+}
+
+.tag[data-tint="blue"] {
+  background: var(--sea);
+}
+
+.code {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.city {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.job {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.job img {
+  flex: none;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.job h3 {
+  margin-bottom: 6px;
+  font-size: 1.625rem;
+}
+
+.job p {
+  max-width: 30ch;
+  line-height: 1.45;
+}
+
+.job .dates {
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+
+.did li {
+  max-width: 60ch;
+}
+
+.did li + li {
+  margin-top: 12px;
+}
+
+.did > a {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 650;
+}
+
+/* Agentic coding --------------------------------------------------------- */
+
+.agentic {
+  padding-block: var(--section);
+  background: #bfe8cb;
+}
+
+.agenticIntro {
+  max-width: 58ch;
+  margin: 20px 0 clamp(8px, 2vw, 28px);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.habits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 28px clamp(28px, 4vw, 60px);
+  align-items: center;
+  margin-top: clamp(36px, 4vw, 56px);
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.habits h3 {
+  font-size: 1.5rem;
+}
+
+.habits p {
+  max-width: 44ch;
+  margin-top: 8px;
+}
+
+/* Projects --------------------------------------------------------------- */
+
+.projects {
+  padding-block: var(--section);
+  background: var(--sea);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.6vw, 22px);
+}
+
+.cardsTitle {
+  margin: 36px 0 16px;
+  font-size: 1.5rem;
+}
+
+.highlights {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Airmail edging marks the ones to read first. */
+.highlights .card {
+  padding: 14px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    repeating-linear-gradient(
+        -45deg,
+        #e23c3c 0 14px,
+        #fff 14px 28px,
+        #2f62ad 28px 42px,
+        #fff 42px 56px
+      )
+      border-box;
+  border: 9px solid transparent;
+}
+
+.highlights .card h4 {
+  font-size: 1.75rem;
+}
+
+.highlights .card p {
+  font-size: 1.125rem;
+}
+
+.highlights .card .date,
+.highlights .card .tech {
+  font-size: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 14px 22px -16px rgb(18 55 47 / 0.7);
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border-radius: 2px;
+}
+
+.message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 8px 8px;
+}
+
+.card h4 {
+  font-size: 1.3125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.card p {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.message .date {
+  margin-bottom: 6px;
+}
+
+.message .tech {
+  margin-top: 8px;
+}
+
+.message .date,
+.message .tech {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.cardLink {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.blank {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(16px, 1.6vw, 22px);
+  padding: 16px 18px 16px 24px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 14px 22px -16px rgb(18 55 47 / 0.7);
+}
+
+.blank h3 {
+  font-size: 1.3125rem;
+}
+
+.blank p {
+  margin-top: 4px;
+}
+
+.blank a {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+/* Perforated edge, drawn with dots of the section colour. */
+.stamp {
+  flex: none;
+  width: 104px;
+  padding: 16px 12px;
+  border: 7px dotted #fff;
+  background: var(--sky);
+  background-clip: border-box;
+}
+
+/* Skills ----------------------------------------------------------------- */
+
+.skills {
+  padding-block: var(--section);
+}
+
+/* Résumé ----------------------------------------------------------------- */
+
+.resume {
+  padding-block: var(--section);
+  background: var(--sky);
+}
+
+.resumeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 36px clamp(32px, 5vw, 88px);
+  align-items: start;
+}
+
+.resumeGrid p {
+  max-width: 30ch;
+  margin: 20px 0 28px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.resumeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.outlined {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
+}
+
+.outlined:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* The shape of a letter page, so all of it shows at once. */
+.pdf {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8.5 / 11.1;
+  border: 10px solid #fff;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 24px 32px -22px rgb(18 55 47 / 0.7);
+}
+
+/* About ------------------------------------------------------------------ */
+
+.about {
+  padding-block: var(--section);
+  background: var(--yellow);
+}
+
+.aboutRow {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 36px clamp(32px, 5vw, 88px);
+  align-items: center;
+  margin-top: clamp(28px, 3.5vw, 48px);
+}
+
+.aboutRow + .aboutRow {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+.aboutText h3,
+.nextTitle {
+  font-size: 1.875rem;
+}
+
+.aboutText p {
+  max-width: 40ch;
+  margin-top: 14px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.nextTitle {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+/* Boarding passes: torn along the dots, with a bite out of each end. */
+.passes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(20px, 2.4vw, 36px);
+  margin-top: 22px;
+}
+
+.passes li {
+  --stub: 148px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--stub);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 11px, #fff 11.5px) top / 100% 51% no-repeat,
+    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 11px, #fff 11.5px) bottom / 100% 50% no-repeat;
+  filter: drop-shadow(0 10px 10px rgb(18 55 47 / 0.18));
+}
+
+.pass {
+  padding: 24px 26px;
+}
+
+.pass h4 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.pass p {
+  max-width: 42ch;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-block: 16px;
+  border-left: 3px dotted var(--ink);
+}
+
+.stub span {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stub svg {
+  width: 96px;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.photo {
+  max-width: 380px;
+  margin-top: 32px;
+  padding: 12px 12px 44px;
+  background: #fff;
+  box-shadow: 0 18px 28px -20px rgb(18 55 47 / 0.7);
+  transform: rotate(-2.5deg);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Flock ------------------------------------------------------------------ */
+
+.flockSection {
+  padding-block: var(--section);
+  background: #cfe9f7;
+  overflow: clip;
+}
+
+.flockTop {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 56px clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+
+.flockText {
+  max-width: 50ch;
+  margin-top: 24px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.flock {
+  position: relative;
+  aspect-ratio: 10 / 7;
+}
+
+.flock > div {
+  position: absolute;
+  width: 32%;
+  transform: translateY(-20%);
+}
+
+.outingsTitle {
+  margin-top: clamp(40px, 4vw, 64px);
+  padding-bottom: 16px;
+  font-size: 1.625rem;
+}
+
+.outings li {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto;
+  gap: 4px 32px;
+  padding-block: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.outingName {
+  font-weight: 700;
+}
+
+.outingDate {
+  min-width: 9em;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+/* Journal ---------------------------------------------------------------- */
+
+.journal {
+  padding-block: var(--section);
+}
+
+.posts {
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.posts a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-block: 20px;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.posts h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.posts a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.posts time {
+  flex: none;
+  color: var(--ink-soft);
+}
+
+/* Night ------------------------------------------------------------------ */
+
+.night {
+  position: relative;
+  padding-top: var(--section);
+  background: var(--night);
+  color: #fff;
+  overflow: clip;
+}
+
+.stars {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(54%, 860px);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.bigStars {
+  stroke: #ffe89f;
+  stroke-width: 7;
+}
+
+.moon {
+  fill: #ffe89f;
+  stroke: none;
+}
+
+.nightText {
+  position: relative;
+}
+
+.nightText p {
+  max-width: 42ch;
+  margin: 22px 0 30px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.night h2 {
+  font-size: clamp(2.75rem, 6vw, 5rem);
+}
+
+.email {
+  display: inline-block;
+  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration-thickness: 3px;
+}
+
+.email:hover {
+  color: var(--yellow);
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+  margin-top: 26px;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 10px;
+  font-weight: 650;
+}
+
+.copy .links {
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin-top: 14px;
+}
+
+/* Underline the word, not the logo beside it. */
+.copy .links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.copy .links a span {
+  padding-top: 3px; /* Overpass sits a little high on its line */
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.copy .links a:hover span {
+  text-decoration-thickness: 2px;
+}
+
+.copy .links svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.camp {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: clamp(8px, 2vw, 32px);
+  max-width: 1360px;
+  margin: clamp(-150px, -9vw, 40px) auto 0;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+.tent {
+  display: block;
+  order: 2;
+  width: clamp(180px, 25vw, 340px);
+}
+
+.sleeper {
+  width: clamp(110px, 14vw, 190px);
+}
+
+.ground {
+  background: #1c5a45;
+}
+
+.groundBar {
+  padding-block: 34px;
+}
+
+/* Smaller screens -------------------------------------------------------- */
+
+@media (max-width: 1240px) {
+  .hero {
+    --r: 27vw;
+  }
+
+  .lede {
+    max-width: 30ch;
+  }
+}
+
+@media (max-width: 1040px) {
+  .stop {
+    grid-template-columns: 172px minmax(0, 1fr);
+  }
+
+  .did {
+    grid-column: 2;
+  }
+
+  .cards:not(.highlights) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Too narrow for three across: one per row, picture beside the words. */
+@media (max-width: 900px) {
+  .highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .highlights .card {
+    flex-direction: row;
+  }
+
+  .highlights .picture {
+    flex: none;
+    width: 42%;
+    aspect-ratio: auto;
+  }
+
+  .highlights .message {
+    padding-left: 24px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    --r: clamp(230px, 62vw, 420px);
+    min-height: 0;
+  }
+
+  .heroGrid {
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 28px 0;
+  }
+
+  /* The badge comes off its strap and lies flat. */
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 420px;
+    margin: 32px 0 0;
+    padding: 12px;
+    transform: none;
+  }
+
+  .badge:hover {
+    transform: none;
+  }
+
+  .badge::before,
+  .badge::after {
+    content: none;
+  }
+
+  .badge img {
+    width: 38%;
+  }
+
+  .badge figcaption {
+    margin: 0;
+    font-size: 1.1875rem;
+    text-align: left;
+  }
+
+  .copy {
+    max-width: none;
+  }
+
+  .lede {
+    max-width: 42ch;
+  }
+
+  .title {
+    font-size: clamp(1.875rem, 9.8vw, 4.5rem);
+  }
+
+  /* Room for the goose above, and just over half the planet below. */
+  .planet {
+    position: static;
+    display: flex;
+    justify-content: center;
+    height: calc(var(--r) * 1.78);
+    margin-top: 24px;
+    padding-top: calc(var(--r) * 0.52);
+  }
+
+  .planet > * {
+    flex: none;
+  }
+
+  .habits {
+    justify-items: start;
+  }
+
+  .habits,
+  .aboutRow,
+  .passes,
+  .resumeGrid,
+  .flockTop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .outings li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .outingDate {
+    text-align: left;
+  }
+
+  .camp {
+    margin-top: 56px;
+  }
+
+  .stars {
+    width: 100%;
+    opacity: 0.8;
+  }
+
+  .night {
+    padding-top: calc(var(--section) + 130px);
+  }
+}
+
+@media (max-width: 640px) {
+  .stop,
+  .cards:not(.highlights) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .did {
+    grid-column: auto;
+  }
+
+  /* Highlights get a full-width picture; the rest keep it small and beside. */
+  .highlights .card {
+    flex-direction: column;
+  }
+
+  .highlights .picture {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+  }
+
+  .highlights .message {
+    padding-left: 8px;
+  }
+
+  .cards:not(.highlights) .card {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .cards:not(.highlights) .picture {
+    flex: none;
+    width: 34%;
+    aspect-ratio: 1;
+  }
+
+  .cards:not(.highlights) .message {
+    padding: 4px 6px 4px 14px;
+  }
+
+  .passes li {
+    --stub: 104px;
+  }
+
+  .pass {
+    padding: 20px;
+  }
+
+  .stub span {
+    font-size: 1.625rem;
+  }
+
+  .stub svg {
+    width: 72px;
+  }
+
+  .tag {
+    justify-self: start;
+    min-width: 172px;
+  }
+
+  .posts a {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag,
+  .badge {
+    transition: none;
+  }
+}

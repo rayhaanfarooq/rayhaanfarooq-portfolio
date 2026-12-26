@@ -1,0 +1,102 @@
+.bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 88px;
+}
+
+.home {
+  text-decoration: none;
+}
+
+.wordmark {
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.planet {
+  display: inline-block;
+  width: 0.56em;
+  height: 0.56em;
+  margin-inline: 0.02em 0.03em;
+  vertical-align: -0.03em;
+  transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.home:hover .planet {
+  transform: rotate(-360deg);
+}
+
+.nav {
+  display: flex;
+  gap: 30px;
+  margin-left: auto;
+}
+
+.nav a {
+  padding-block: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.resume {
+  min-height: 46px;
+  padding-inline: 22px;
+}
+
+/* The links move over beside the name, clear of the badge's strap. */
+@media (max-width: 1280px) {
+  .bar {
+    gap: 28px;
+  }
+
+  .nav {
+    gap: 22px;
+    margin-left: 0;
+  }
+
+  .resume {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-top: 16px;
+  }
+
+  .wordmark {
+    font-size: 1.375rem;
+  }
+
+  .nav {
+    order: 1;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .resume {
+    min-height: 44px;
+    margin-left: auto;
+    padding-inline: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet {
+    transition: none;
+  }
+}

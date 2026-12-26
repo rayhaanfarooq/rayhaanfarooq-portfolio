@@ -1,0 +1,360 @@
+.frame {
+  container-type: inline-size;
+}
+
+/*
+ * Laid out on a grid of units: --w across, --h tall. Everything is placed by
+ * its bottom centre, so packing is just a change of --x and --y.
+ */
+.stage {
+  --w: 1000;
+  --h: 640;
+  --u: calc(100cqw / var(--w));
+  --case-x: 500;
+  --case-w: 420;
+  position: relative;
+  height: calc(var(--h) * var(--u));
+  border-bottom: 3px solid var(--ink);
+}
+
+.stage > * {
+  position: absolute;
+}
+
+/* Suitcase --------------------------------------------------------------- */
+
+.lid,
+.inside,
+.front {
+  left: calc((var(--case-x) - var(--case-w) / 2) * var(--u));
+  width: calc(var(--case-w) * var(--u));
+}
+
+.lid {
+  bottom: calc(210 * var(--u));
+  height: calc(270 * var(--u));
+  border: calc(14 * var(--u)) solid var(--orange);
+  border-bottom: 0;
+  border-radius: calc(40 * var(--u)) calc(40 * var(--u)) 0 0;
+  background: var(--orange)
+    repeating-linear-gradient(
+      90deg,
+      var(--pink) 0 calc(26 * var(--u)),
+      #ffb9c5 calc(26 * var(--u)) calc(52 * var(--u))
+    );
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.5, 0, 0.3, 1.2) 0.2s;
+}
+
+.inside {
+  bottom: calc(190 * var(--u));
+  height: calc(32 * var(--u));
+  background: #7c2a10;
+  transition: opacity 0.1s 0.5s;
+}
+
+.front {
+  z-index: 3;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  height: calc(212 * var(--u));
+  padding-inline: calc(70 * var(--u));
+  border-radius: calc(10 * var(--u)) calc(10 * var(--u)) calc(40 * var(--u))
+    calc(40 * var(--u));
+  background:
+    linear-gradient(var(--orange-dark), var(--orange-dark)) 0 64% / 100%
+      calc(10 * var(--u)) no-repeat,
+    var(--orange);
+  pointer-events: none;
+}
+
+.latch {
+  width: calc(38 * var(--u));
+  height: calc(54 * var(--u));
+  margin-top: calc(-8 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background: var(--ink);
+}
+
+.handle {
+  bottom: calc(246 * var(--u));
+  left: calc((var(--case-x) - 70) * var(--u));
+  width: calc(140 * var(--u));
+  height: calc(70 * var(--u));
+  border: calc(16 * var(--u)) solid var(--ink);
+  border-bottom: 0;
+  border-radius: calc(26 * var(--u)) calc(26 * var(--u)) 0 0;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+/* Shut, you see the outside of the lid. */
+.stage[data-closed="true"] .lid {
+  background-image: none;
+  transform: scaleY(0.14);
+}
+
+.stage[data-closed="true"] .inside {
+  opacity: 0;
+}
+
+.stage[data-closed="true"] .handle {
+  opacity: 1;
+  transition-delay: 0.65s;
+}
+
+/* Shelves ---------------------------------------------------------------- */
+
+.shelf {
+  bottom: calc(300 * var(--u));
+  height: calc(12 * var(--u));
+  background: var(--ink);
+}
+
+.shelfLeft {
+  left: 0;
+  width: calc(262 * var(--u));
+}
+
+.shelfRight {
+  right: 0;
+  width: calc(262 * var(--u));
+}
+
+/* Things ----------------------------------------------------------------- */
+
+.thing {
+  --size: 104;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: calc(var(--size) * var(--u));
+  border: 0;
+  background: none;
+  transform: translate(
+    calc((var(--x) - var(--size) / 2) * var(--u)),
+    calc(var(--y) * var(--u) * -1)
+  );
+  transition: transform 0.5s cubic-bezier(0.4, 1.35, 0.6, 1);
+  cursor: pointer;
+}
+
+.thing svg {
+  display: block;
+  width: 100%;
+  transition: transform 0.2s;
+}
+
+.thing:hover:not([aria-pressed="true"]) svg {
+  transform: translateY(-6%) rotate(-4deg);
+}
+
+.label {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.thing[aria-pressed="true"] .label {
+  opacity: 0;
+}
+
+.thing[data-thing="0"] {
+  --x: 62;
+  --y: 312;
+}
+
+.thing[data-thing="1"] {
+  --x: 196;
+  --y: 312;
+}
+
+.thing[data-thing="2"] {
+  --x: 130;
+  --y: 0;
+  --size: 130;
+}
+
+.thing[data-thing="3"] {
+  --x: 938;
+  --y: 312;
+}
+
+.thing[data-thing="4"] {
+  --x: 870;
+  --y: -6;
+  --size: 130;
+}
+
+.thing[data-thing="5"] {
+  --x: 804;
+  --y: 312;
+}
+
+.thing[data-thing][aria-pressed="true"] {
+  --y: 168;
+}
+
+.thing[data-thing="0"][aria-pressed="true"] {
+  --x: 362;
+}
+
+.thing[data-thing="1"][aria-pressed="true"] {
+  --x: 446;
+  --y: 182;
+}
+
+.thing[data-thing="2"][aria-pressed="true"] {
+  --x: 526;
+  --y: 150;
+}
+
+.thing[data-thing="3"][aria-pressed="true"] {
+  --x: 580;
+  --y: 192;
+}
+
+.thing[data-thing="4"][aria-pressed="true"] {
+  --x: 634;
+  --y: 146;
+}
+
+.thing[data-thing="5"][aria-pressed="true"] {
+  --x: 490;
+  --y: 196;
+}
+
+/* Everything drops below the rim before the lid comes down. */
+.stage[data-closed="true"] .thing[aria-pressed="true"] {
+  --y: 20;
+  transition: transform 0.3s ease-in;
+}
+
+.thing:focus-visible {
+  outline-color: var(--ink);
+  border-radius: 6px;
+}
+
+/* Status ----------------------------------------------------------------- */
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  margin-top: 16px;
+}
+
+.status p {
+  font-weight: 650;
+}
+
+.unpack {
+  min-height: 44px;
+  padding: 3px 18px 0;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.unpack:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* On phones the shelves move above the suitcase so everything stays tappable. */
+@container (max-width: 520px) {
+  .stage {
+    --w: 600;
+    --h: 850;
+    --case-x: 300;
+    --case-w: 340;
+  }
+
+  .shelf {
+    bottom: calc(600 * var(--u));
+  }
+
+  .shelfLeft {
+    width: 100%;
+  }
+
+  .shelfRight {
+    display: none;
+  }
+
+  .thing[data-thing="0"]:not([aria-pressed="true"]) {
+    --x: 70;
+    --y: 612;
+  }
+
+  .thing[data-thing="1"]:not([aria-pressed="true"]) {
+    --x: 223;
+    --y: 612;
+  }
+
+  .thing[data-thing="3"]:not([aria-pressed="true"]) {
+    --x: 377;
+    --y: 612;
+  }
+
+  .thing[data-thing="5"]:not([aria-pressed="true"]) {
+    --x: 530;
+    --y: 612;
+  }
+
+  .thing[data-thing="2"] {
+    --x: 60;
+    --size: 112;
+  }
+
+  .thing[data-thing="4"] {
+    --x: 542;
+    --size: 112;
+  }
+
+  .thing[data-thing="0"][aria-pressed="true"] {
+    --x: 188;
+  }
+
+  .thing[data-thing="1"][aria-pressed="true"] {
+    --x: 256;
+  }
+
+  .thing[data-thing="2"][aria-pressed="true"] {
+    --x: 318;
+  }
+
+  .thing[data-thing="3"][aria-pressed="true"] {
+    --x: 362;
+  }
+
+  .thing[data-thing="4"][aria-pressed="true"] {
+    --x: 408;
+  }
+
+  .thing[data-thing="5"][aria-pressed="true"] {
+    --x: 290;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thing,
+  .thing svg,
+  .lid,
+  .inside,
+  .handle,
+  .stage[data-closed="true"] .thing[aria-pressed="true"] {
+    transition: none;
+  }
+}

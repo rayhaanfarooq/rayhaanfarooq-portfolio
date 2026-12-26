@@ -1,0 +1,122 @@
+---
+title: "Building Storefront Protocols With AI at Fullscript"
+publishedAt: "2026-12-26"
+summary: "I led the project that lets healthcare practitioners build a full wellness program by describing it. Within two weeks of launch, they had made around 1,390 of them."
+---
+
+During my internship at Fullscript, I led the design and implementation of AI-powered Storefront Protocols.
+
+A Storefront Protocol is a reusable wellness program that a healthcare practitioner publishes on their online store. It has recommended supplements, dosages, a description for patients, lifestyle advice and supporting resources. The tool behind it is used by 125,000 practitioners.
+
+My job was to bring Assist, Fullscript's AI assistant, into that tool, so a practitioner could describe the protocol they wanted and get a complete draft back.
+
+## The problem
+
+Plenty of practitioners were earning revenue through Fullscript, but far fewer were publishing protocols. The research pointed to four reasons:
+
+- **The blank page.** They didn't know which wellness goal to pick, what to recommend or how to structure it.
+- **The writing.** Descriptions were where people gave up. Some skipped them, and others wrote a few words.
+- **The setup.** Every product, dosage, instruction and resource had to be found and entered by hand. One protocol took roughly 15 to 30 minutes.
+- **The upkeep.** Changing an existing protocol meant repeating much of that work.
+
+So generating a nice description wouldn't be enough. The feature had to take someone from a rough idea to something they could publish.
+
+## Proposed solutions
+
+On the product side, we settled on three stages: **educate** practitioners on what protocols are, help them **ideate**, then **generate** the whole thing. The harder choices were about how to build it.
+
+### How much should the AI do on its own?
+
+1. **Let Assist write straight to the protocol.** This is the fastest experience, but mistakes would land in real data before anyone saw them.
+2. **Have Assist propose, and the practitioner approve.** This adds a step, but nothing changes until a person has looked at it.
+
+### How should edits get saved?
+
+Rails had no single operation that could update a protocol and everything inside it. I looked at three options:
+
+1. **Build a new all-or-nothing update in Rails.** It's the cleanest result, but it meant duplicating or reorganizing existing business logic.
+2. **Reuse the operations Rails already had.** Permissions and business rules came for free, but an update could fail halfway.
+3. **Create a dedicated update service.** The logic would live in one place, but it was one more layer to maintain.
+
+I went with proposals and approval for the first question, and reusing the existing operations for the second.
+
+## What I built
+
+The project ran across the whole stack: React and TypeScript for the interface, Elixir for the AI workflow, and Rails with GraphQL for the data.
+
+Here is what happens when a practitioner asks for a protocol:
+
+1. Assist researches the wellness goal.
+2. It searches the Fullscript catalogue for real products, instead of relying on the model's memory.
+3. It writes the name, description, dosages and lifestyle advice, and attaches resources.
+4. The Elixir layer checks the proposal against our rules.
+5. The practitioner sees a card with everything Assist wants to do.
+6. Once they approve it, Rails saves it.
+
+My main contributions were:
+
+- **The proposal workflow.** The model fills in a structured proposal, and the application decides whether it's valid and applies it.
+- **Protocol creation.** I added a Rails mutation that saves a new protocol and its contents in one transaction, so a failed write can't leave half a protocol behind.
+- **Protocol editing.** Practitioners can ask for changes to an existing protocol, see them as a before and after, and undo them later.
+- **Validation.** For example, names can't mention medical conditions, descriptions can't be empty, and products have to be available.
+- **Analytics.** I designed the tracking from the first proposal through to a published protocol.
+
+One detail I like is that the same request produces two kinds of writing. The practitioner gets an overview with citations. The patient gets plain language with none.
+
+## Where I struggled
+
+### Editing was much harder than creating
+
+Creating a protocol starts from nothing. Editing means working on something that can change while the AI is thinking.
+
+Say Assist suggests raising a dosage from one capsule to two. Before approving it, the practitioner changes it to three by hand. If we then apply the suggestion, we wipe out their newer change.
+
+I fixed this by fetching the protocol again at the moment of approval and comparing it with what the card had shown. If the two don't match, the update is rejected and the practitioner is told why.
+
+### Updates could fail halfway
+
+This was the cost of reusing the existing Rails operations. An update might add a new product, then fail to remove the old one.
+
+I made updates safe to run again. New products go in before old ones come out, so a published protocol is never left empty. Anything that already went through is skipped on the next try.
+
+### A timeout doesn't mean it failed
+
+If the connection dropped while saving a new protocol, we couldn't tell whether it had been created. Retrying might create a duplicate.
+
+I separated failures that were definitely safe to retry from ones we couldn't be sure about. For the unsure ones, the card asks the practitioner to check their protocols page and leaves out the retry button.
+
+### Prompts aren't rules
+
+You can tell a model not to do something, and it will usually listen. That isn't good enough for text a patient might read, so every rule that mattered was enforced in code.
+
+## The tradeoffs
+
+**Approval over speed.** An extra click makes the experience slower. In return, practitioners stay in control of what goes on their storefront.
+
+**Reuse over a perfect update.** I got to build on permissions and logic that already worked. I paid for it with a lot more failure handling in the Elixir layer.
+
+**Checking over locking.** Locking a protocol while a suggestion waited would have ruled out conflicts. It would also have blocked practitioners from editing their own work for minutes at a time.
+
+**Strict over flexible.** Rails accepted any dosage duration, but the builder could only show certain ones. I limited the AI to those, so it could never create something the practitioner couldn't see properly.
+
+**Refusing over guessing.** If we couldn't confirm a product was available, we didn't apply the proposal. Asking someone to try again is better than recommending something patients can't buy.
+
+## The impact
+
+The feature launched on November 6, 2026.
+
+- **Around 1,390 protocols** were created with Assist in the first two weeks.
+- **56% of new protocols** came from Assist on the peak day.
+- **500 protocols were activated in one day** on November 16, more than half of them made with Assist.
+- **Daily use of the creation tool grew from 34 to 514 calls** in the first week.
+- **Creating a protocol went from 15 to 30 minutes down to about 3 to 5**, based on our estimates.
+
+The original problem was that practitioners weren't getting past the blank page. These numbers told me that many of them now were.
+
+## What I took away
+
+Getting the model to write a protocol was the easier part. The most interesting engineering was everything around it: data that changes underneath you, saves that half finish and requests that might have gone through.
+
+I also came to see approval as more than a nice piece of interface. Putting a person between the AI's suggestion and the real data made the whole system simpler to reason about.
+
+And it taught me to test the whole workflow. A model can write a great description and still pick the wrong product.

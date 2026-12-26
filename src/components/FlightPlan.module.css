@@ -1,0 +1,154 @@
+.route {
+  position: relative;
+}
+
+.route > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 13;
+}
+
+.pole {
+  stroke: var(--ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.flag {
+  fill: var(--orange);
+}
+
+/* Orange stops are mine, white ones are the agents'. */
+.stop circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+
+.stop[data-me="true"] circle {
+  fill: var(--orange);
+}
+
+.stop text {
+  fill: var(--ink);
+  font-size: 29px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.goose {
+  position: absolute;
+  width: 11%;
+  transform: translate(-50%, -50%);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 20px;
+}
+
+.steps li {
+  position: relative;
+  padding-right: clamp(20px, 2.6vw, 40px);
+}
+
+.steps h3 {
+  font-size: 1.5rem;
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.who span {
+  padding: 4px 12px 2px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.who span[data-me="true"] {
+  background: var(--orange);
+}
+
+.number,
+.trio {
+  display: none;
+}
+
+/* Too narrow for the drawing: the route runs down the side instead. */
+@media (max-width: 900px) {
+  .route {
+    display: none;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
+  }
+
+  .steps li {
+    padding: 0 0 36px 64px;
+  }
+
+  .steps li:last-child {
+    padding-bottom: 0;
+  }
+
+  .steps li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 44px;
+    bottom: 0;
+    left: 19px;
+    border-left: 5px dotted var(--ink);
+  }
+
+  .steps h3 {
+    padding-top: 9px;
+  }
+
+  .number {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: 43px;
+    height: 43px;
+    padding-top: 3px;
+    border: 4px solid var(--ink);
+    border-radius: 50%;
+    background: #fff;
+    font-weight: 800;
+    line-height: 1;
+    place-items: center;
+  }
+
+  .number[data-me="true"] {
+    background: var(--orange);
+  }
+
+  .trio {
+    display: flex;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .trio > div {
+    width: 78px;
+  }
+}

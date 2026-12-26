@@ -1,0 +1,87 @@
+.passport {
+  padding: 12px;
+  border-radius: 20px;
+  background: #1d3f6e;
+  box-shadow: 0 24px 32px -24px rgb(18 55 47 / 0.8);
+}
+
+/* Two pages, with the fold down the middle. */
+.pages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  align-items: center;
+  padding: clamp(18px, 2.6vw, 36px);
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 46%,
+      rgb(18 55 47 / 0.09) 49.8%,
+      rgb(18 55 47 / 0.2) 50%,
+      rgb(18 55 47 / 0.05) 50.2%,
+      transparent 53%
+    ),
+    #fffaf0;
+}
+
+.pages li {
+  transform: rotate(var(--tilt));
+  transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.pages li:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+
+.pages svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: var(--ink-pad);
+  stroke-width: 5;
+  overflow: visible;
+}
+
+.pages .thin {
+  stroke-width: 1.75;
+}
+
+.pages .plane,
+.pages text {
+  fill: var(--ink-pad);
+  stroke: none;
+}
+
+.pages text {
+  text-anchor: middle;
+}
+
+.name {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.hello {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .pages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pages li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pages li {
+    transition: none;
+  }
+}
