@@ -3,6 +3,37 @@ import type { ReactNode } from "react";
 
 /* The picture side of each project's postcard, drawn on a 360 × 220 card. */
 
+const Local = () => (
+  <>
+    <path fill="#ffd9a0" d="M0 0h360v220H0z" />
+    <circle cx="292" cy="46" r="28" fill="#ff6d3a" />
+    <path fill="#fff" d="M28 52c0-10 14-12 18-5 5-10 24-7 22 5zM78 34c0-8 11-10 14-4 4-8 19-5 17 4z" />
+    {/* A desk, a laptop, and the chip the model lands on. */}
+    <path fill="#c96f50" d="M0 176h360v44H0z" />
+    <path fill="#a8553c" d="M0 176h360v8H0z" />
+    <path fill="#1d2422" d="M46 78h168v86H46z" />
+    <path fill="#12372f" d="M54 86h152v62H54z" />
+    <path fill="#3fa86b" d="M62 96h18v8H62z" />
+    <path fill="#ffd24a" d="M86 96h54v6H86zM86 110h78v6H86zM86 124h40v6H86z" />
+    <path fill="#7cc9ec" d="M86 138h96v6H86z" />
+    <path fill="#2a3330" d="M38 164h184l10 12H28z" />
+    <path fill="#1d2422" d="M108 176h44v6h-44z" />
+    {/* GPU card */}
+    <g transform="rotate(-8 268 128)">
+      <path fill="#12372f" d="M214 78h108v92H214z" />
+      <path fill="#23794c" d="M222 86h92v76h-92z" />
+      <path fill="#ffd24a" d="M236 100h28v28h-28z" />
+      <path fill="#1d2422" d="M242 106h16v16h-16z" />
+      <path fill="#7cc9ec" d="M274 102h28v8h-28zM274 116h28v8h-28zM274 130h20v8h-20z" />
+      <path fill="#ff6d3a" d="M236 140h66v10h-66z" />
+      <path fill="#c5cfd6" d="M214 170h18v14h-18zM240 170h18v14h-18zM266 170h18v14h-18zM292 170h18v14h-18z" />
+    </g>
+    {/* Tokens leaving the machine, still on this desk. */}
+    <path fill="#fff" d="M168 58h22v16h-22zM196 48h18v14h-18zM220 62h16v12h-16z" />
+    <path fill="#12372f" d="M174 64h10v3h-10zM201 53h8v3h-8zM224 66h8v3h-8z" />
+  </>
+);
+
 const Market = () => (
   <>
     <path fill="#ffd9a0" d="M0 0h360v220H0z" />
@@ -160,6 +191,7 @@ const Derm = () => (
 );
 
 const art: Record<ArtName, () => ReactNode> = {
+  local: Local,
   market: Market,
   forge: Forge,
   jobber: Jobber,

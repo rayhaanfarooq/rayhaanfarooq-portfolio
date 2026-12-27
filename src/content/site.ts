@@ -4,7 +4,7 @@ export const me = {
   name: "Rayhaan Farooq",
   url: "https://rayhaanfarooq.com",
   description:
-    "Rayhaan Farooq is an incoming Software Engineer Intern on the Loblaw Digital GenAI Team and a computer science student at Carleton. He is exploring cloud infrastructure, DevOps and AI inference.",
+    "Rayhaan Farooq is an incoming Software Engineer Intern on the Loblaw Digital GenAI Team and a computer science student at Carleton. He is building Local Inference, a one-click way to run open-weight models on your own GPU.",
   email: "rayhaanfarooq@outlook.com",
   github: "https://github.com/rayhaanfarooq",
   linkedin: "https://www.linkedin.com/in/rayhaanfarooq/",
@@ -37,9 +37,9 @@ export const stops: Stop[] = [
     tint: "orange",
     company: "Loblaw Digital",
     logo: "/logos/loblaw-digital.png",
-    role: "Software Engineer Intern, GenAI Team",
+    role: "Software Engineer Intern, Generative AI",
     points: [
-      "I’ll be working on **GenAI solutions** for stores, warehouses and other parts of the business.",
+      "I’ll be working on **Generative AI solutions** for stores, warehouses and other parts of the business.",
     ],
   },
   {
@@ -174,6 +174,7 @@ export const agentic: {
 };
 
 export type ArtName =
+  | "local"
   | "market"
   | "forge"
   | "jobber"
@@ -189,11 +190,43 @@ export type Project = {
   text: string;
   tech: string;
   link?: { href: string; label: string };
+  links?: { href: string; label: string }[];
+  /** The one project shown largest, above the highlights. */
+  featured?: boolean;
   /** Shown first and larger, under “Highlights”. Works best with three. */
   highlight?: boolean;
 };
 
+/** What the hero is selling right now. */
+export const building = {
+  kicker: "Now building",
+  name: "Local Inference",
+  text: "One click loads an open-weight model onto your GPU and serves it locally. No API keys. Prompts and models stay on your machine.",
+  links: [
+    { href: "https://local-inference.netlify.app", label: "Visit the site" },
+    {
+      href: "https://github.com/rayhaanfarooq/local-inference",
+      label: "View on GitHub",
+    },
+  ],
+};
+
 export const projects: Project[] = [
+  {
+    title: "Local Inference",
+    date: "December 2026",
+    art: "local",
+    text: "One click loads an open-weight model onto your GPU and serves a local OpenAI-compatible API. Single GPU by default. Prompts stay on your machine.",
+    tech: "Python, PyTorch, FastAPI, Transformers",
+    links: [
+      { href: "https://local-inference.netlify.app", label: "Visit the site" },
+      {
+        href: "https://github.com/rayhaanfarooq/local-inference",
+        label: "View on GitHub",
+      },
+    ],
+    featured: true,
+  },
   {
     title: "Herb",
     date: "January 2025",
@@ -332,7 +365,7 @@ export const exploring: { code: string; name: string; text: string }[] = [
   {
     code: "INF",
     name: "AI inference",
-    text: "What happens after a model is trained: serving it to real people, quickly and without a huge bill.",
+    text: "What happens after a model is trained: serving it quickly, on hardware you already have. Local Inference is the project I’m building for that.",
   },
   {
     code: "OPS",

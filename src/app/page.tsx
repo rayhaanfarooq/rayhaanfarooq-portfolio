@@ -18,6 +18,7 @@ import { PostcardArt } from "@/components/PostcardArt";
 import { Stickers } from "@/components/Stickers";
 import {
   agentic,
+  building,
   education,
   exploring,
   me,
@@ -53,7 +54,12 @@ function Camp() {
       <path fill="#d94c1d" d="M130 14l50-6 110 182h-40z" />
       <path fill="#ffd24a" d="M84 190l46-120 46 120z" />
       <path fill="#ffe89f" d="M108 190l22-76 22 76z" />
-      <path stroke="#ffd24a" strokeWidth="5" strokeLinecap="round" d="M130 14l-8-12M130 14l10-12" />
+      <path
+        stroke="#ffd24a"
+        strokeWidth="5"
+        strokeLinecap="round"
+        d="M130 14l-8-12M130 14l10-12"
+      />
     </svg>
   );
 }
@@ -63,8 +69,15 @@ function Stars() {
   return (
     <svg className={styles.stars} viewBox="0 0 700 420" aria-hidden="true">
       <path d="M60 52h.01M214 30h.01M368 96h.01M452 44h.01M684 128h.01M664 58h.01M318 178h.01M520 196h.01M640 236h.01M236 118h.01M128 96h.01M420 250h.01" />
-      <path className={styles.bigStars} d="M296 60h.01M548 62h.01M470 142h.01M612 178h.01M380 206h.01M168 44h.01" />
-      <path className={styles.moon} d="M664 118a44 44 0 1 1-40-62 36 36 0 0 0 40 62z" transform="translate(-60 20)" />
+      <path
+        className={styles.bigStars}
+        d="M296 60h.01M548 62h.01M470 142h.01M612 178h.01M380 206h.01M168 44h.01"
+      />
+      <path
+        className={styles.moon}
+        d="M664 118a44 44 0 1 1-40-62 36 36 0 0 0 40 62z"
+        transform="translate(-60 20)"
+      />
     </svg>
   );
 }
@@ -113,6 +126,26 @@ function StopRow({ stop }: { stop: Stop }) {
   );
 }
 
+function projectLinks(project: Project) {
+  return project.links ?? (project.link ? [project.link] : []);
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  const links = projectLinks(project);
+  if (links.length === 0) return null;
+
+  return (
+    <div className={styles.cardLinks}>
+      {links.map((link) => (
+        <Link className={styles.cardLink} href={link.href} key={link.href}>
+          {link.label}
+          <span className="visually-hidden">: {project.title}</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 function ProjectCard({ project }: { project: Project }) {
   return (
     <li className={styles.card}>
@@ -122,14 +155,25 @@ function ProjectCard({ project }: { project: Project }) {
         <p className={styles.date}>{project.date}</p>
         <p>{project.text}</p>
         <p className={styles.tech}>{project.tech}</p>
-        {project.link && (
-          <Link className={styles.cardLink} href={project.link.href}>
-            {project.link.label}
-            <span className="visually-hidden">: {project.title}</span>
-          </Link>
-        )}
+        <ProjectLinks project={project} />
       </div>
     </li>
+  );
+}
+
+function FeaturedProject({ project }: { project: Project }) {
+  return (
+    <article className={styles.featured}>
+      <PostcardArt name={project.art} className={styles.featuredPicture} />
+      <div className={styles.featuredCopy}>
+        <p className={styles.featuredKicker}>Main project</p>
+        <h3>{project.title}</h3>
+        <p className={styles.date}>{project.date}</p>
+        <p>{project.text}</p>
+        <p className={styles.tech}>{project.tech}</p>
+        <ProjectLinks project={project} />
+      </div>
+    </article>
   );
 }
 
@@ -162,15 +206,34 @@ export default async function Home() {
                 I’m Rayhaan, a computer science student at Carleton and an
                 incoming{" "}
                 <strong>
-                  Software Engineer Intern on the GenAI Team at Loblaw Digital
+                  Software Engineer Intern on the Generative AI Team at Loblaw
+                  Digital
                 </strong>
-                . Previously, I built AI agents and internal tools at Fullscript,
-                Shopify and Ross Video. Right now I’m exploring{" "}
-                <strong>cloud infrastructure, DevOps and AI inference</strong>.
+                . Previously, I built AI agents and internal tools at
+                Fullscript, Shopify and Ross Video. Right now I’m building{" "}
+                <strong>Local Inference</strong>, a one-click way to run
+                open-weight models on your own GPU.
               </p>
-              <a className="button" href="#work">
-                See my work
-              </a>
+              <div className={styles.building}>
+                <span className={styles.buildingKicker}>{building.kicker}</span>
+                <strong>{building.name}</strong>
+                <span>{building.text}</span>
+                <span className={styles.buildingLinks}>
+                  {building.links.map((link) => (
+                    <a href={link.href} key={link.href}>
+                      {link.label}
+                    </a>
+                  ))}
+                </span>
+              </div>
+              <div className={styles.heroActions}>
+                <a className="button" href="#projects">
+                  See Local Inference
+                </a>
+                <a className={`button ${styles.outlined}`} href="#work">
+                  See my work
+                </a>
+              </div>
               <ul className={styles.links}>
                 <li>
                   <a href={me.linkedin}>
@@ -202,7 +265,8 @@ export default async function Home() {
                 priority
               />
               <figcaption>
-                Software Engineer Intern <span>@ Loblaw Digital GenAI Team</span>
+                Software Engineer Intern{" "}
+                <span>@ Loblaw Digital Generative AI Team</span>
               </figcaption>
             </figure>
           </div>
@@ -255,10 +319,15 @@ export default async function Home() {
         <section className={styles.projects} id="projects">
           <div className="wrap">
             <h2>Projects</h2>
+            {projects
+              .filter((project) => project.featured)
+              .map((project) => (
+                <FeaturedProject key={project.title} project={project} />
+              ))}
             <h3 className={styles.cardsTitle}>Highlights</h3>
             <ul className={`${styles.cards} ${styles.highlights}`}>
               {projects
-                .filter((project) => project.highlight)
+                .filter((project) => project.highlight && !project.featured)
                 .map((project) => (
                   <ProjectCard key={project.title} project={project} />
                 ))}
@@ -266,7 +335,7 @@ export default async function Home() {
             <h3 className={styles.cardsTitle}>More projects</h3>
             <ul className={styles.cards}>
               {projects
-                .filter((project) => !project.highlight)
+                .filter((project) => !project.highlight && !project.featured)
                 .map((project) => (
                   <ProjectCard key={project.title} project={project} />
                 ))}
@@ -297,7 +366,9 @@ export default async function Home() {
           <div className={`wrap ${styles.resumeGrid}`}>
             <div>
               <h2>Résumé</h2>
-              <p>All of it on one page. Read it here, or take a copy with you.</p>
+              <p>
+                All of it on one page. Read it here, or take a copy with you.
+              </p>
               <div className={styles.resumeLinks}>
                 <a className="button" href={me.resume} download>
                   Download
